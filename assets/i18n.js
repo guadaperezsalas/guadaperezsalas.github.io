@@ -132,8 +132,6 @@
     'Nos volvemos a reunir para ajustar la propuesta y pactarla.': 'We meet again to fine-tune the proposal and agree on it.',
     'Manos a la obra': 'Let’s get to work',
     'Elaboramos el material, lo aprobás y lo publicamos.': 'We create the content, you approve it and we publish it.',
-    '¿Es un proyecto de branding?': 'Is it a branding project?',
-    'El proceso es más simple y se adapta a lo que necesita tu marca.': 'The process is simpler and adapts to what your brand needs.',
     'Empezar por WhatsApp': 'Start on WhatsApp',
     'Abierta a nuevas propuestas laborales': 'Open to new job opportunities',
     'Me gusta que las marcas digan algo.': 'I like brands that have something to say.',

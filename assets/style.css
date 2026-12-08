@@ -930,3 +930,9 @@ em { font-style: normal; color: var(--gray); }
 .gms-proc__foot .cv-link { margin-top: 0; }
 @media (max-width: 900px) { .gms-proc__steps { grid-template-columns: 1fr 1fr; } .gms-proc__steps li::after { display: none; } }
 @media (max-width: 560px) { .gms-proc__steps { grid-template-columns: 1fr; } }
+
+/* Portada: disponibilidad arriba de los botones */
+.hero__open { margin-top: clamp(14px, 2vh, 20px); animation: heroUp 1s cubic-bezier(.2,.7,.2,1) 2.35s both; }
+.hero__open + .hero__cta { margin-top: 12px; }
+.gms-proc__foot { justify-content: flex-start; }
+@media (prefers-reduced-motion: reduce) { .hero__open { animation: none; } }
