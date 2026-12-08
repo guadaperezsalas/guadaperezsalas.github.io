@@ -405,3 +405,22 @@
     });
   });
 })();
+
+// Videos: filtro por marca
+(() => {
+  const bar = document.querySelector('.vfilter');
+  if (!bar) return;
+  const btns = [...bar.querySelectorAll('.vfilter__btn')];
+  const cards = [...document.querySelectorAll('.vgrid .vcard')];
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('.vfilter__btn');
+    if (!b) return;
+    const f = b.dataset.filter;
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    cards.forEach(c => {
+      const show = f === 'all' || c.dataset.brand === f;
+      c.classList.toggle('is-hidden', !show);
+      if (!show) { const v = c.querySelector('video'); if (v) v.pause(); }
+    });
+  });
+})();

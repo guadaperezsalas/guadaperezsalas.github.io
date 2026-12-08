@@ -944,3 +944,16 @@ em { font-style: normal; color: var(--gray); }
 .vmodal.is-ig .vmodal__ig { display: block; }
 .vmodal.is-ig video { display: none; }
 .vmodal.is-ig .vmodal__close { top: -50px; right: 0; background: rgba(255,255,255,.14); }
+
+/* Videos: filtro por marca */
+.vfilter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.vfilter__btn { font: 400 12px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(164,165,163,.45); background: transparent; color: var(--gray-light); cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.vfilter__btn:hover { border-color: var(--white); color: var(--white); }
+.vfilter__btn[aria-pressed="true"] { background: var(--white); border-color: var(--white); color: var(--black); }
+.vfilter__btn:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+.vcard.is-hidden { display: none; }
+@media (max-width: 600px) {
+  .vfilter { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px 18px; padding: 0 20px 4px; scrollbar-width: none; }
+  .vfilter::-webkit-scrollbar { display: none; }
+  .vfilter__btn { flex: none; padding: 9px 14px; }
+}

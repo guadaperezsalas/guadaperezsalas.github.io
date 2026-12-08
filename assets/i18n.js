@@ -121,6 +121,8 @@
     'Ver mi CV': 'See my résumé',
     'Ver CV': 'View résumé',
     'Contactame': 'Contact me',
+    'Todas': 'All',
+    'Filtrar videos por marca': 'Filter videos by brand',
     'Colgante cruz': 'Cross pendant',
     'Piedra zafiro': 'Sapphire stone',
     'Pulsera y colgante': 'Bracelet and pendant',
