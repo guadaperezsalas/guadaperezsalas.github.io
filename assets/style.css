@@ -839,3 +839,4 @@ em { font-style: normal; color: var(--gray); }
   .case__split { grid-template-columns: 1fr; }
   .case__split .case__video { max-width: 300px; margin: 8px auto 0; }
 }
+.gms-brand__note p { margin: 0; font: 300 clamp(17px, 1.6vw, 22px)/1.4 var(--display); }
