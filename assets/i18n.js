@@ -121,6 +121,7 @@
     'Ver mi CV': 'See my résumé',
     'Ver CV': 'View résumé',
     'Contactame': 'Contact me',
+    'Resultados en Instagram: Dry Meat pasó de 300 a ~1.090 seguidores (×3,6) y Elio Dilascio, de 700 a ~1.400 (×2).': 'Instagram results: Dry Meat grew from 300 to ~1,090 followers (×3.6) and Elio Dilascio from 700 to ~1,400 (×2).',
     'Resultados en Instagram': 'Results on Instagram',
     '×3,6': '×3.6',
     '300 → ~1.090': '300 → ~1,090',
