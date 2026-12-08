@@ -23,13 +23,13 @@
     const timers = [];
     const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); finish(); };
     const q = s => loader.querySelector(s);
-    const worm = q('#worm'), penG = q('#penG'), penM = q('#penM'), bar = q('#penBar'), stem = q('#penStem'), count = q('.loader__count');
+    const worm = q('#worm'), penG = q('#penG'), penM = q('#penM'), count = q('.loader__count');
     const len = p => p.getTotalLength();
-    const Le = len(worm), Lg = len(penG), Lm = len(penM), Lb = len(bar), Ls = len(stem), SEG = 170;
+    const Le = len(worm), Lg = len(penG), Lm = len(penM), SEG = 170;
     const D = Le + Lg + Lm;
     const show = (p, a, b, L) => { p.style.strokeDasharray = `0 ${a} ${Math.max(0, b - a)} ${L + 99}`; };
     const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    const T0 = 150, TW = 2150, TF = 260;
+    const T0 = 150, TW = 2400;
     const start = performance.now();
     const tick = now => {
       const t = now - start;
@@ -40,16 +40,13 @@
       show(worm, tail, head, Le);
       show(penG, 0, Math.min(Lg, Math.max(0, d - Le)), Lg);
       show(penM, 0, Math.min(Lm, Math.max(0, d - Le - Lg)), Lm);
-      const f = Math.min(1, Math.max(0, (t - T0 - TW) / TF));
-      const ff = 1 - Math.pow(1 - f, 3);
-      show(bar, 0, Lb * ff, Lb); show(stem, 0, Ls * ff, Ls);
-      count.textContent = String(Math.min(100, Math.round(t / 36))).padStart(3, '0');
-      if (t < 3700) raf = requestAnimationFrame(tick);
+      count.textContent = String(Math.min(100, Math.round(t / 37))).padStart(3, '0');
+      if (t < 3800) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    timers.push(setTimeout(() => loader.classList.add('is-studio'), T0 + TW + 150));
-    timers.push(setTimeout(() => loader.classList.add('is-hit'), T0 + TW + 520));
-    timers.push(setTimeout(end, 3900));
+    timers.push(setTimeout(() => loader.classList.add('is-studio'), T0 + TW + 100));
+    timers.push(setTimeout(() => loader.classList.add('is-hit'), T0 + TW + 470));
+    timers.push(setTimeout(end, 4000));
     q('.loader__skip').addEventListener('click', end);
   }
 
