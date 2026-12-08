@@ -61,7 +61,7 @@
     // Inicio: proyectos
     'Proyectos destacados': 'Featured projects',
     'Marcas detrás de mi experiencia': 'Brands behind my experience',
-    'Freelance & agencia': 'Freelance & agency',
+    'Estudio propio & agencia': 'Own studio & agency',
     'Marcas con las que trabajé': 'Brands I’ve worked with',
     'Proyecto final universitario destacado': 'Featured university final project',
     'Publicaciones y reels para que cada marca hable todos los días.': 'Posts and reels so every brand has something to say every day.',
