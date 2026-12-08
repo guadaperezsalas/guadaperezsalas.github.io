@@ -322,9 +322,9 @@ em { font-style: normal; color: var(--gray); }
   .pill, .menu, .cv__head::after, .cv__top, .cv__cta, .cv__more, .cv__footer, .loader { display: none !important; }
   .cv__head { background: #fff; color: #000; padding: 0 0 14px; border-bottom: 2px solid #000; }
   .cv-page .cv__head > .wrap { padding-right: 40mm; }
-  .cv-page .cv__head .cv__photo { display: block; top: 0; right: 0; bottom: auto; width: 46mm; height: auto; opacity: 1; animation: none; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  .cv-page .cv__head .cv__photo { display: block; top: -5mm; right: -10mm; bottom: auto; width: 64mm; height: auto; opacity: 1; animation: none; -webkit-print-color-adjust: exact; print-color-adjust: exact;
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%), linear-gradient(#000 55%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 40%), linear-gradient(#000 55%, transparent 100%); }
-  .cv__name { font-size: 30pt; margin-bottom: 8px; }
+  .cv__name { font-size: 25pt; margin-bottom: 8px; white-space: nowrap; }
   .cv__name br { display: none; }
   .cv__role { color: #000; font-size: 9pt; }
   .cv__tagline { color: #444; }
