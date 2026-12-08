@@ -126,6 +126,7 @@ em { font-style: normal; color: var(--gray); }
 .mosaic__row.is-rev .mosaic__trk { animation-direction: reverse; }
 .tile { flex: none; height: 100%; border-radius: 8px; overflow: hidden; background: var(--graphite); }
 .tile img { height: 100%; width: auto; max-width: none; object-fit: cover; }
+.tile video { display: block; height: 100%; width: auto; aspect-ratio: 9 / 16; object-fit: cover; pointer-events: none; }
 @keyframes mosaic { to { transform: translate3d(-50%, 0, 0); } }
 /* oscurece abajo para que se lea el nombre */
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
