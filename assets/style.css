@@ -793,3 +793,40 @@ em { font-style: normal; color: var(--gray); }
 .gms-ig__highlights li { flex: 0 0 auto; width: 84px; text-align: center; font-size: 12px; line-height: 1.3; color: var(--gray-light); }
 .gms-ig__ring { display: block; width: 76px; height: 76px; margin: 0 auto 10px; border-radius: 50%; box-shadow: 0 0 0 3px var(--graphite), 0 0 0 4px var(--gray); overflow: hidden; }
 .gms-ig__ring img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== Celular ===== */
+@media (max-width: 640px) {
+  /* Redes: publicaciones e historias en una fila que se desliza de costado (se asoma la siguiente marca) */
+  .social__posts, .social__stories { justify-content: flex-start;
+    display: flex; flex-wrap: nowrap; gap: 0; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none;
+    margin-inline: -16px; padding: 18px 16px 10px;
+  }
+  .social__posts::-webkit-scrollbar, .social__stories::-webkit-scrollbar { display: none; }
+  .social__posts > .pstack { flex: 0 0 80%; scroll-snap-align: start; }
+  .social__stories > .pstack { flex: 0 0 64%; width: auto; scroll-snap-align: start; }
+  .social__posts .pstack__deck, .social__stories .pstack__deck { touch-action: pan-x pan-y; margin: 0 10px 26px; }
+  .social__posts figcaption, .social__stories figcaption { padding: 0 10px; }
+  .social__posts .pstack__ig, .social__stories .pstack__ig { margin-inline: 10px; }
+
+  /* Interruptor de idioma más compacto para que entre al lado de la barra */
+  .lang-pill { padding: 0 11px; }
+  .lang { gap: 5px; }
+  .lang i { width: 30px; }
+  .lang[aria-checked="true"] i::after { transform: translateX(12px); }
+}
+@media (max-width: 640px) {
+  .feedback .fb-stack { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: -16px; padding: 30px 16px 50px; scroll-padding-inline: 16px; gap: 14px; }
+  .feedback .fb.reveal, .feedback .fb.reveal.is-in { transform: none !important; }
+  .feedback .fb-stack::-webkit-scrollbar { display: none; }
+  .feedback .fb, .feedback .fb:nth-child(odd), .feedback .fb:nth-child(even) { flex: 0 0 76%; width: auto; margin: 0; scroll-snap-align: start; }
+  .fb__in { border-radius: 24px; transform: rotate(calc(var(--tilt, 0deg) * .45)); }
+  .fb figcaption small { font-size: 10px; }
+}
+@media (max-width: 640px) {
+  .case__results .kpis--3 { grid-template-columns: repeat(3, 1fr); }
+  .case__results .kpis--3 li { padding: 14px 10px; }
+  .case__results .kpis--3 strong { font-size: clamp(20px, 6.2vw, 26px); }
+  .case__results .kpis--3 span { font-size: 11px; line-height: 1.25; display: block; margin-top: 4px; }
+}

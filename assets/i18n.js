@@ -437,10 +437,10 @@
     box.append(sw);
     pill.after(box);
     const place = () => {
-      const r = pill.getBoundingClientRect(), h = pill.offsetHeight, w = box.offsetWidth, gap = 10;
+      const h = pill.offsetHeight, w = box.offsetWidth, gap = innerWidth < 640 ? 6 : 10;
       box.style.height = h + 'px';
       const cx = innerWidth / 2, pw = pill.offsetWidth;
-      if (cx + pw / 2 + gap + w <= innerWidth - 12) {
+      if (cx + pw / 2 + gap + w <= innerWidth - 8) {
         box.style.left = (cx + pw / 2 + gap) + 'px';
         box.style.top = '';
         box.style.height = h + 'px';
