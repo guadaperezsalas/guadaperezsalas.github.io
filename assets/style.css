@@ -977,3 +977,4 @@ em { font-style: normal; color: var(--gray); }
   .result__from { font-size: 15px; }
   .result__txt { font-size: 13px; }
 }
+.result__via { font-size: 12px; color: var(--muted); margin-top: -4px; }
