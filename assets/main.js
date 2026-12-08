@@ -1,0 +1,263 @@
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Pantalla de carga (solo la primera vez por visita) ---------- */
+  const loader = document.querySelector('.loader');
+  const finish = () => {
+    loader.classList.add('is-done');
+    document.body.classList.remove('is-loading');
+    setTimeout(() => loader.remove(), 1000);
+  };
+  let seen = false;
+  try { seen = sessionStorage.getItem('gm-loaded') === '1'; sessionStorage.setItem('gm-loaded', '1'); } catch (e) {}
+  if (!loader) {
+    // páginas sin pantalla de carga (por ejemplo, cv.html)
+  } else if (seen || reduce) {
+    loader.remove();
+  } else {
+    document.body.classList.add('is-loading');
+    const count = loader.querySelector('.loader__count');
+    const bar = loader.querySelector('.loader__bar span');
+    const start = performance.now(), dur = 1600;
+    let done = false;
+    const tick = now => {
+      if (done) return;
+      const p = Math.min((now - start) / dur, 1);
+      const v = Math.round(100 * (1 - Math.pow(1 - p, 3)));
+      count.textContent = v;
+      bar.style.width = v + '%';
+      if (p < 1) requestAnimationFrame(tick); else { done = true; setTimeout(finish, 250); }
+    };
+    requestAnimationFrame(tick);
+    loader.querySelector('.loader__skip').addEventListener('click', () => { done = true; finish(); });
+  }
+
+  /* ---------- Menú ---------- */
+  const btn = document.querySelector('.pill__btn');
+  const menu = document.getElementById('menu');
+  const setMenu = open => {
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    menu.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  btn.addEventListener('click', () => setMenu(menu.hidden));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
+
+  /* ---------- Frases del manifiesto ---------- */
+  const manifesto = document.querySelector('.manifesto');
+  const lines = [...document.querySelectorAll('.manifesto__line')];
+  const onScroll = () => {
+    if (reduce || !manifesto) return;
+    const r = manifesto.getBoundingClientRect();
+    const total = manifesto.offsetHeight - window.innerHeight;
+    const p = Math.min(Math.max(-r.top / total, 0), 0.999);
+    const idx = Math.floor(p * lines.length);
+    lines.forEach((l, i) => l.classList.toggle('is-on', i === idx));
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Redes: mazos de piezas (publicaciones e historias) ---------- */
+  const isLocal = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+  if (!isLocal) document.querySelectorAll('.pstack.is-empty').forEach(f => f.remove());
+
+  // posición de las cartas de atrás: [x, y, giro, escala]
+  const FAN = [[0, 0, 0, 1], [-10, 8, -5, .97], [12, 14, 4.5, .94], [-6, 20, -2.5, .91], [8, 24, 3, .88]];
+  document.querySelectorAll('.pstack').forEach(stack => {
+    const deck = stack.querySelector('.pstack__deck');
+    const cards = [...deck.querySelectorAll('.pstack__card')];
+    const out = stack.querySelector('.pstack__n');
+    const n = cards.length;
+    let top = 0, busy = false;
+    const layout = () => {
+      cards.forEach((c, i) => {
+        const pos = (i - top + n) % n;
+        const f = FAN[Math.min(pos, FAN.length - 1)];
+        c.classList.toggle('is-top', pos === 0);
+        c.style.zIndex = 100 - pos;
+        c.style.opacity = pos < FAN.length ? 1 : 0;
+        c.style.visibility = pos < FAN.length ? 'visible' : 'hidden';
+        c.style.transform = `translate(${f[0]}px, ${f[1]}px) rotate(${f[2]}deg) scale(${f[3]})`;
+        // carga la imagen recién cuando la carta está por aparecer
+        if (pos < FAN.length + 1) { const img = c.querySelector("[data-src]"); if (img) { img.src = img.dataset.src; img.removeAttribute("data-src"); } }
+        const v = c.querySelector("video");
+        if (v) { if (pos === 0 && !reduce) v.play().catch(() => {}); else v.pause(); }
+      });
+      if (out) out.textContent = top + 1;
+    };
+    const go = (dir = 1) => {
+      if (n < 2 || busy) return;
+      if (dir < 0 || reduce) { top = (top + dir + n) % n; layout(); return; }
+      busy = true;
+      const c = cards[top];
+      c.classList.add('is-out');
+      c.style.transform = `translate(${dir * 70}%, -30px) rotate(${dir * 14}deg) scale(.95)`;
+      setTimeout(() => {
+        top = (top + 1) % n;
+        c.style.transition = 'none';
+        layout();
+        c.offsetWidth; // aplica la posición de atrás sin animar
+        c.style.transition = '';
+        c.classList.remove('is-out');
+        busy = false;
+      }, 380);
+    };
+    if (n < 2) deck.style.cursor = 'default';
+    // tocar, arrastrar o usar el teclado
+    let x0 = null, moved = false;
+    deck.addEventListener('pointerdown', e => { x0 = e.clientX; moved = false; });
+    deck.addEventListener('pointermove', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 8) moved = true; });
+    deck.addEventListener('pointerup', e => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      go(moved && dx < -40 ? -1 : 1);
+    });
+    deck.addEventListener('pointercancel', () => { x0 = null; });
+    deck.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    layout();
+  });
+
+  /* ---------- Redes: videos (vista previa al pasar el mouse + reproductor grande) ---------- */
+  const modal = document.querySelector('.vmodal');
+  document.querySelectorAll('.vcard').forEach(card => {
+    const v = card.querySelector('video');
+    if (!reduce && matchMedia('(hover: hover)').matches) {
+      card.addEventListener('mouseenter', () => { v.play().catch(() => {}); });
+      card.addEventListener('mouseleave', () => { v.pause(); });
+    }
+    card.addEventListener('click', () => {
+      if (!modal || !modal.showModal) { window.open(v.currentSrc || v.src, '_blank'); return; }
+      v.pause();
+      const mv = modal.querySelector('video');
+      mv.src = v.getAttribute('src');
+      mv.poster = v.poster;
+      modal.showModal();
+      mv.play().catch(() => {});
+    });
+  });
+  if (modal) {
+    const mv = modal.querySelector('video');
+    const close = () => modal.close();
+    modal.querySelector('.vmodal__close').addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    modal.addEventListener('close', () => { mv.pause(); mv.removeAttribute('src'); mv.load(); });
+  }
+
+  /* ---------- Tira de marcas: el logo que pasa por el centro se agranda y muestra su Instagram ---------- */
+  const strip = document.querySelector('.marquee--brands');
+  if (strip) {
+    const track = strip.querySelector('.marquee__track');
+    const brands = [...strip.querySelectorAll('.brand')];
+    const MOVE = 1300;       // ms que tarda en pasar de un logo al siguiente (arranca y frena suave)
+    const PAUSE = 1700;      // ms de pausa con el logo en el centro
+    const PAUSE_DM = 4500;   // Dry Meat se queda más tiempo (así se puede ver y apretar el botón del proyecto final)
+    const GROW = 1.0;        // cuánto se agranda el logo central (1.0 = el doble)
+    const BLUR = 2;          // px de desenfoque de los logos que no están en el centro
+    const n = brands.length / 2;   // la tira está repetida dos veces
+    let on = false, raf = 0, x = null, last = 0, hover = false, geo = [];
+    let idx = 0, phase = 'pause', elapsed = 0, from = 0;
+    const measure = () => { geo = brands.map(b => ({ c: b.offsetLeft + b.offsetWidth / 2, w: b.offsetWidth })); };
+    measure();
+    window.addEventListener('resize', () => { measure(); x = null; });
+    window.addEventListener('load', () => { measure(); x = null; });
+    strip.addEventListener('mouseenter', () => { hover = true; });
+    strip.addEventListener('mouseleave', () => { hover = false; });
+    track.style.animation = 'none';
+    // el botón del proyecto final solo aparece cuando Dry Meat está en el centro
+    const caseLink = document.querySelector('.case-link');
+    if (caseLink && !reduce) {
+      caseLink.classList.add('is-gated');
+      // mientras el mouse o el foco están en el botón, la tira se queda quieta
+      caseLink.addEventListener('mouseenter', () => { hover = true; });
+      caseLink.addEventListener('mouseleave', () => { hover = false; });
+      caseLink.addEventListener('focusin', () => { hover = true; });
+      caseLink.addEventListener('focusout', () => { hover = false; });
+    }
+    const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    const tick = now => {
+      const dt = last ? Math.min(now - last, 64) : 0; last = now;
+      const half = track.scrollWidth / 2;
+      const mid = window.innerWidth / 2 - strip.getBoundingClientRect().left;
+      if (x === null) {   // arranca con el primer logo que no deja huecos a la izquierda
+        idx = Math.max(0, geo.findIndex(g => g.c >= mid)) % n;
+        x = mid - geo[idx].c; phase = 'pause'; elapsed = 0;
+      }
+      if (!reduce && !hover) {
+        elapsed += dt;
+        if (phase === 'pause' && elapsed >= (brands[idx].classList.contains('brand--dry-meat') ? PAUSE_DM : PAUSE)) { phase = 'move'; elapsed = 0; from = x; }
+        if (phase === 'move') {
+          const p = Math.min(1, elapsed / MOVE);
+          x = from + (mid - geo[idx + 1].c - from) * ease(p);
+          if (p === 1) {
+            idx++; phase = 'pause'; elapsed = 0;
+            if (idx >= n) { idx -= n; x += half; }   // vuelve a la primera copia sin que se note
+          }
+        }
+      }
+      track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+      brands.forEach((b, i) => {
+        const d = Math.abs(x + geo[i].c - mid) / geo[i].w;   // distancia al centro, en anchos de logo
+        const k = Math.max(0, 1 - d), e = k * k * (3 - 2 * k);
+        b.style.setProperty('--s', (1 + GROW * e).toFixed(3));
+        b.style.setProperty('--b', (BLUR * (1 - e)).toFixed(2) + 'px');
+        b.style.setProperty('--o', (0.6 + 0.4 * e).toFixed(3));
+        b.classList.toggle('is-center', d < 0.35);
+      });
+      if (caseLink) caseLink.classList.toggle('is-shown', brands.some(b => b.classList.contains('brand--dry-meat') && b.classList.contains('is-center')));
+      if (on) raf = requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(([e]) => {
+      on = e.isIntersecting;
+      cancelAnimationFrame(raf); last = 0;
+      if (on) raf = requestAnimationFrame(tick);
+    }).observe(strip);
+  }
+
+  /* ---------- Carrusel vertical de frases (sección Puedo) ---------- */
+  const vcar = document.querySelector(".vcar");
+  if (vcar) {
+    const track = vcar.querySelector(".vcar__track");
+    const items = [...track.children];
+    const n = items.length / 3;          // las frases están repetidas 3 veces para el loop
+    let i = n, timer = 0;
+    const place = animate => {
+      const row = items[0].offsetHeight;
+      track.classList.toggle("is-moving", animate);
+      track.classList.toggle("is-jump", !animate);
+      track.style.transform = `translate3d(0, ${row - i * row}px, 0)`;  // la fila i queda en el medio
+      items.forEach((el, k) => el.classList.toggle("is-center", k === i));
+      if (!animate) { void track.offsetHeight; requestAnimationFrame(() => track.classList.remove("is-jump")); }
+    };
+    const next = () => {
+      i++; place(true);
+      if (i >= 2 * n) setTimeout(() => { i -= n; place(false); }, 950);
+    };
+    place(false);
+    window.addEventListener("resize", () => place(false));
+    if (!reduce) {
+      new IntersectionObserver(([e]) => {
+        clearInterval(timer);
+        if (e.isIntersecting) timer = setInterval(next, 2600);
+      }).observe(vcar);
+    }
+  }
+
+  /* ---------- Aparición suave ---------- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.section__head, .about__grid, .project, .pstack, .vcard, .exp__foot, .fb, .puedo__big, .puedo__tag')
+      .forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  }
+
+  /* ---------- Botón "Descargar PDF" del CV ---------- */
+  document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
