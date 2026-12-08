@@ -112,7 +112,7 @@
     'Oftalmología': 'Ophthalmology',
     '¡Quedaron buenísimas! Me encanta, muy muy lindo todo.': 'They turned out amazing! I love it, everything looks really, really nice.',
     '¡Me re gustaron las fotos, mil gracias!': 'I loved the photos, thanks a million!',
-    'Alimentos · Pulpas de fruta': 'Food · Fruit pulps',
+    'Alimentos congelados': 'Frozen food',
 
     // Inicio: contacto y pie
     '¿Tenés una marca en mente?': 'Have a brand in mind?',
