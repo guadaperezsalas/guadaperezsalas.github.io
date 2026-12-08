@@ -70,7 +70,7 @@ em { font-style: normal; color: var(--gray); }
 .pill__btn[aria-expanded="true"] i:last-child { transform: translateY(-3px) rotate(-45deg); }
 
 .menu {
-  position: fixed; inset: 0; z-index: 40; background: var(--black);
+  position: fixed; inset: 0; z-index: 40; background: var(--black); color: var(--white);
   display: flex; flex-direction: column; justify-content: center; padding: 100px clamp(24px, 8vw, 120px) 40px;
 }
 .menu[hidden] { display: none; }
