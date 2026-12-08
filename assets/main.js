@@ -406,21 +406,30 @@
   });
 })();
 
-// Videos: filtro por marca
+// Videos: filtro por marca (en "Todas" se ven los primeros 12 y un botón para ver el resto)
 (() => {
   const bar = document.querySelector('.vfilter');
   if (!bar) return;
+  const LIMIT = 12;
   const btns = [...bar.querySelectorAll('.vfilter__btn')];
   const cards = [...document.querySelectorAll('.vgrid .vcard')];
-  bar.addEventListener('click', e => {
-    const b = e.target.closest('.vfilter__btn');
-    if (!b) return;
-    const f = b.dataset.filter;
-    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const more = document.querySelector('.vmore');
+  const apply = (f, all) => {
+    let n = 0;
     cards.forEach(c => {
-      const show = f === 'all' || c.dataset.brand === f;
+      const show = (f === 'all' || c.dataset.brand === f) && (f !== 'all' || all || n++ < LIMIT);
       c.classList.toggle('is-hidden', !show);
       if (!show) { const v = c.querySelector('video'); if (v) v.pause(); }
     });
+    if (more) more.hidden = !(f === 'all' && !all && cards.length > LIMIT);
+  };
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('.vfilter__btn');
+    if (!b) return;
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    apply(b.dataset.filter, false);
   });
+  if (more) more.querySelector('button').addEventListener('click', () => apply('all', true));
+  apply('all', false);
 })();

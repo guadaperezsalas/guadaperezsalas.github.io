@@ -957,3 +957,6 @@ em { font-style: normal; color: var(--gray); }
   .vfilter::-webkit-scrollbar { display: none; }
   .vfilter__btn { flex: none; padding: 9px 14px; }
 }
+
+.vmore { margin: 28px 0 0; text-align: center; }
+.vmore[hidden] { display: none; }
