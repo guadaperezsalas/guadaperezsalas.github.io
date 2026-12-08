@@ -960,3 +960,20 @@ em { font-style: normal; color: var(--gray); }
 
 .vmore { margin: 28px 0 0; text-align: center; }
 .vmore[hidden] { display: none; }
+
+/* Resultados en Instagram (Proyectos destacados) */
+.results { margin: 56px 0 8px; }
+.results__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 16px; }
+.result { background: var(--white); border: 1px solid var(--gray-light); border-radius: var(--radius); padding: 26px 28px; display: grid; gap: 6px; }
+.result__brand { font: 400 13px/1.3 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.result__big { font: 300 clamp(48px, 6vw, 72px)/1 var(--display); color: var(--black); }
+.result__from { font: 600 18px/1.3 var(--sans); color: var(--black); }
+.result__txt { font-size: 14px; color: var(--muted); }
+.results__note { margin-top: 14px; font-size: 12px; color: var(--muted); }
+@media (max-width: 600px) {
+  .results { margin-top: 40px; }
+  .results__grid { gap: 12px; }
+  .result { padding: 18px 16px; }
+  .result__from { font-size: 15px; }
+  .result__txt { font-size: 13px; }
+}
