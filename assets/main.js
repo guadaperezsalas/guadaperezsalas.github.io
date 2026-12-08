@@ -181,7 +181,7 @@
 
   /* ---------- Redes: videos (vista previa al pasar el mouse + reproductor grande) ---------- */
   const modal = document.querySelector('.vmodal');
-  document.querySelectorAll('.vcard').forEach(card => {
+  document.querySelectorAll('.vcard:not(.vcard--ig)').forEach(card => {
     const v = card.querySelector('video');
     if (!reduce && matchMedia('(hover: hover)').matches) {
       card.addEventListener('mouseenter', () => { v.play().catch(() => {}); });
@@ -202,7 +202,11 @@
     const close = () => modal.close();
     modal.querySelector('.vmodal__close').addEventListener('click', close);
     modal.addEventListener('click', e => { if (e.target === modal) close(); });
-    modal.addEventListener('close', () => { mv.pause(); mv.removeAttribute('src'); mv.load(); });
+    modal.addEventListener('close', () => {
+      mv.pause(); mv.removeAttribute('src'); mv.load();
+      const fr = modal.querySelector('.vmodal__ig'); if (fr) fr.remove();
+      modal.classList.remove('is-ig');
+    });
   }
 
   /* ---------- Tira de marcas: el logo que pasa por el centro se agranda y muestra su Instagram ---------- */
@@ -380,4 +384,24 @@
     } else if (!v.paused) v.pause();
   }), { rootMargin: '0px 200px' });
   vids.forEach(v => io.observe(v));
+})();
+
+// Reels de Instagram: el reproductor de Instagram se carga solo al tocar la tarjeta
+(() => {
+  const modal = document.querySelector('.vmodal');
+  document.querySelectorAll('.vcard--ig').forEach(card => {
+    card.addEventListener('click', () => {
+      const url = `https://www.instagram.com/reel/${card.dataset.ig}/embed/`;
+      if (!modal || !modal.showModal) { window.open(`https://www.instagram.com/reel/${card.dataset.ig}/`, '_blank'); return; }
+      const fr = document.createElement('iframe');
+      fr.className = 'vmodal__ig';
+      fr.src = url;
+      fr.title = card.getAttribute('aria-label') || 'Reel de Instagram';
+      fr.allow = 'autoplay; encrypted-media; picture-in-picture';
+      fr.setAttribute('allowfullscreen', '');
+      modal.classList.add('is-ig');
+      modal.appendChild(fr);
+      modal.showModal();
+    });
+  });
 })();
