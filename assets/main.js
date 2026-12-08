@@ -356,3 +356,15 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
+
+// Celular: botón fijo de contacto (aparece pasada la portada, se oculta al llegar a Contacto)
+(() => {
+  const fab = document.querySelector('.fab-contact');
+  const hero = document.querySelector('.hero');
+  const contact = document.getElementById('contacto');
+  if (!fab || !hero || !contact) return;
+  let pastHero = false, atContact = false;
+  const upd = () => fab.classList.toggle('is-on', pastHero && !atContact);
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; upd(); }).observe(hero);
+  new IntersectionObserver(([e]) => { atContact = e.isIntersecting; upd(); }, { threshold: 0.05 }).observe(contact);
+})();

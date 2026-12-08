@@ -841,3 +841,25 @@ em { font-style: normal; color: var(--gray); }
   .case__split { grid-template-columns: 1fr; }
   .case__split .case__video { max-width: 300px; margin: 8px auto 0; }
 }
+
+/* ===== Accesibilidad / SEO ===== */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ===== Portada: botones de CV y contacto ===== */
+.hero__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(16px, 2.4vh, 26px); animation: heroUp 1s cubic-bezier(.2,.7,.2,1) 2.4s both; }
+.hero__btn { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 99px; border: 1px solid rgba(255,255,255,.75); color: var(--white); text-decoration: none;
+  font: 400 12px var(--display); letter-spacing: .2em; text-transform: uppercase; background: rgba(0,0,0,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s, color .2s; }
+.hero__btn:hover { background: var(--white); color: var(--black); }
+.hero__btn--fill { background: var(--white); color: var(--black); border-color: var(--white); }
+.hero__btn--fill:hover { background: var(--gray-light); }
+@media (prefers-reduced-motion: reduce) { .hero__cta { animation: none; } }
+
+/* ===== Celular: botón fijo de contacto ===== */
+.fab-contact { display: none; }
+@media (max-width: 640px) {
+  .hero__btn { padding: 11px 18px; font-size: 11px; letter-spacing: .16em; }
+  .fab-contact { display: inline-flex; position: fixed; z-index: 40; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); padding: 13px 20px; border-radius: 99px;
+    background: var(--white); color: var(--black); text-decoration: none; font: 600 11px var(--display); letter-spacing: .18em; text-transform: uppercase;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35); opacity: 0; translate: 0 16px; pointer-events: none; transition: opacity .3s, translate .3s; }
+  .fab-contact.is-on { opacity: 1; translate: 0 0; pointer-events: auto; }
+}
