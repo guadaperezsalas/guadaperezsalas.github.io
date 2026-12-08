@@ -723,7 +723,7 @@ em { font-style: normal; color: var(--gray); }
 /* CV: foto de Sobre mí fundida de fondo, entrando desde la derecha (mismo recurso que el toro de Dry Meat) */
 .cv__head { position: relative; overflow: hidden; }
 .cv__head > .wrap { position: relative; z-index: 1; }
-.cv__photo { position: absolute; z-index: 0; pointer-events: none; top: clamp(150px, 17vw, 240px); bottom: 0; right: -6vw; height: auto; width: clamp(380px, 52vw, 820px); object-fit: cover; object-position: 50% 12%; filter: grayscale(1) contrast(1.05); opacity: .5;
+.cv__photo { position: absolute; z-index: 0; pointer-events: none; top: clamp(150px, 17vw, 240px); bottom: 0; right: -6vw; height: auto; width: clamp(380px, 52vw, 820px); object-fit: cover; object-position: 50% 12%; opacity: .55;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%), linear-gradient(transparent 0%, #000 12%, #000 62%, transparent 100%); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent 0%, #000 45%), linear-gradient(transparent 0%, #000 12%, #000 62%, transparent 100%); mask-composite: intersect;
   animation: bullIn 1.4s cubic-bezier(.2,.7,.2,1) .2s both; }
