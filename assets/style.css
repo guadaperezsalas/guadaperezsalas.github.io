@@ -751,7 +751,8 @@ em { font-style: normal; color: var(--gray); }
 @media (max-width: 640px) { .case__bull { --bw: 420px; top: 120px; } }
 @media (prefers-reduced-motion: reduce) { .case__bull { animation: none; } }
 /* De piloto a campaña: desarrollo bloqueado (borroso + candado) */
-.months__lock { position: relative; }
+.months.is-locked > li { display: flex; flex-direction: column; }
+.months__lock { position: relative; flex: 1 1 auto; }
 .months.is-locked .months__lock ul { filter: blur(5px); opacity: .7; user-select: none; pointer-events: none; }
 .months.is-locked .lock { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; color: var(--black); pointer-events: none; }
 .lock__btn { position: relative; display: block; pointer-events: auto; cursor: help; border-radius: 50%; outline: none; }
