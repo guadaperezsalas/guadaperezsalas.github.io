@@ -16,11 +16,41 @@
     loader.remove();
   } else {
     document.body.classList.add('is-loading');
-    // la animación del logo dura ~3,1 s; después la pantalla sube
-    let done = false;
-    const end = () => { if (done) return; done = true; finish(); };
-    setTimeout(end, 3700);
-    loader.querySelector('.loader__skip').addEventListener('click', end);
+    // Un trazo entra volando desde la izquierda y, sin cortar, escribe la G y la M
+    // (las máscaras descubren las letras reales por donde pasa la lapicera).
+    // Después STUDIO choca contra la M y la pantalla sube.
+    let done = false, raf = 0;
+    const timers = [];
+    const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); finish(); };
+    const q = s => loader.querySelector(s);
+    const worm = q('#worm'), penG = q('#penG'), penM = q('#penM'), bar = q('#penBar'), stem = q('#penStem'), count = q('.loader__count');
+    const len = p => p.getTotalLength();
+    const Le = len(worm), Lg = len(penG), Lm = len(penM), Lb = len(bar), Ls = len(stem), SEG = 170;
+    const D = Le + Lg + Lm;
+    const show = (p, a, b, L) => { p.style.strokeDasharray = `0 ${a} ${Math.max(0, b - a)} ${L + 99}`; };
+    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const T0 = 150, TW = 2150, TF = 260;
+    const start = performance.now();
+    const tick = now => {
+      const t = now - start;
+      const k = Math.min(1, Math.max(0, (t - T0) / TW));
+      const d = D * (.15 * k + .85 * ease(k));
+      const head = Math.min(d, Le), tail = Math.max(0, d - SEG);
+      worm.style.opacity = head > tail ? 1 : 0;
+      show(worm, tail, head, Le);
+      show(penG, 0, Math.min(Lg, Math.max(0, d - Le)), Lg);
+      show(penM, 0, Math.min(Lm, Math.max(0, d - Le - Lg)), Lm);
+      const f = Math.min(1, Math.max(0, (t - T0 - TW) / TF));
+      const ff = 1 - Math.pow(1 - f, 3);
+      show(bar, 0, Lb * ff, Lb); show(stem, 0, Ls * ff, Ls);
+      count.textContent = String(Math.min(100, Math.round(t / 36))).padStart(3, '0');
+      if (t < 3700) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    timers.push(setTimeout(() => loader.classList.add('is-studio'), T0 + TW + 150));
+    timers.push(setTimeout(() => loader.classList.add('is-hit'), T0 + TW + 520));
+    timers.push(setTimeout(end, 3900));
+    q('.loader__skip').addEventListener('click', end);
   }
 
   /* ---------- Menú ---------- */

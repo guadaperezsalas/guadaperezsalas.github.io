@@ -49,14 +49,13 @@ em { font-style: normal; color: var(--gray); }
 /* Logo GM. Studio: la G y la M se dibujan trazo a trazo (revelan el logo real) y STUDIO choca contra la M */
 .loader__logo { position: relative; width: clamp(220px, 38vw, 440px); aspect-ratio: 680 / 470; }
 .loader__svg, .lg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.loader__svg { transform-origin: 70% 100%; animation: lgHit .5s cubic-bezier(.3,.7,.3,1) 2.27s both; }
+.loader__svg { transform-origin: 70% 100%; }
+.loader.is-hit .loader__svg { animation: lgHit .5s cubic-bezier(.3,.7,.3,1) both; }
+.pen { fill: none; stroke: #fff; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 8; stroke-dasharray: 0 99999; }
+.worm { fill: none; stroke: var(--white); stroke-width: 44; stroke-linecap: round; stroke-dasharray: 0 99999; }
 .lg-fill { fill: var(--white); }
-.lg-in { transform-box: fill-box; transform-origin: 50% 100%; }
-.lg-g { animation: lgG .9s cubic-bezier(.2,.8,.2,1) .2s both; }
-.lg-m { animation: lgM .9s cubic-bezier(.2,.8,.2,1) .85s both; }
-@keyframes lgG { 0% { opacity: 0; transform: translateX(-14%); filter: blur(8px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: none; filter: none; } }
-@keyframes lgM { 0% { opacity: 0; transform: translateX(14%); filter: blur(8px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: none; filter: none; } }
-.lg--s { transform-origin: 80.2% 94.5%; animation: lgS .55s cubic-bezier(.6,0,.4,1) 1.9s both; }
+.lg--s { transform-origin: 80.2% 94.5%; opacity: 0; }
+.loader.is-studio .lg--s { animation: lgS .55s cubic-bezier(.6,0,.4,1) both; }
 @keyframes lgS {
   0%   { opacity: 0; transform: translate(14%, -26%) scale(2.6); filter: blur(6px); }
   35%  { opacity: 1; filter: blur(2px); }
@@ -65,6 +64,7 @@ em { font-style: normal; color: var(--gray); }
   100% { opacity: 1; transform: none; filter: none; }
 }
 @keyframes lgHit { 0% { transform: none; } 22% { transform: translate(-1.6%, .8%) rotate(-1.6deg); } 50% { transform: translate(.8%, 0) rotate(.7deg); } 75% { transform: translate(-.3%, 0) rotate(-.2deg); } 100% { transform: none; } }
+.loader__count { position: absolute; left: 32px; bottom: 32px; font: 400 12px var(--display); letter-spacing: .2em; color: var(--gray); font-variant-numeric: tabular-nums; }
 .loader__skip { position: absolute; right: 32px; bottom: 32px; font: 400 12px var(--display); letter-spacing: .2em; color: var(--gray); text-transform: uppercase; }
 .loader__skip:hover { color: var(--white); }
 .loader.is-done { transform: translateY(-100%); }
