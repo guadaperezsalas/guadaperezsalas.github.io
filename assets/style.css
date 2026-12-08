@@ -863,3 +863,7 @@ em { font-style: normal; color: var(--gray); }
     box-shadow: 0 8px 24px rgba(0,0,0,.35); opacity: 0; translate: 0 16px; pointer-events: none; transition: opacity .3s, translate .3s; }
   .fab-contact.is-on { opacity: 1; translate: 0 0; pointer-events: auto; }
 }
+
+/* Botones de WhatsApp con ícono */
+.wa-btn, .contact__links a.wa-btn { display: inline-flex; align-items: center; gap: .55em; }
+.wa-ico { flex: none; }
