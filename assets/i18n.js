@@ -332,6 +332,7 @@
     'Licenciatura en Marketing': 'BA in Marketing',
     'Comportamiento Organizacional': 'Organizational Behavior',
     'Toma de Decisiones Gerenciales': 'Managerial Decision-Making',
+    'Toma de Decisiones Gerenciales: Cómo mejorar tu negocio': 'Managerial Decision-Making: How to Improve Your Business',
     'certificado': 'certificate',
     'Community Management & Publicidad': 'Community Management & Advertising',
     'Marketing Digital: Community Manager y Publicidad': 'Digital Marketing: Community Manager & Advertising',
