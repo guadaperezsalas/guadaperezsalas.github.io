@@ -193,8 +193,9 @@
       const dt = last ? Math.min(now - last, 64) : 0; last = now;
       const half = track.scrollWidth / 2;
       const mid = window.innerWidth / 2 - strip.getBoundingClientRect().left;
-      if (x === null) {   // arranca con el primer logo que no deja huecos a la izquierda
-        idx = Math.max(0, geo.findIndex(g => g.c >= mid)) % n;
+      if (x === null) {   // arranca con Dry Meat en el centro (sin dejar huecos a la izquierda)
+        const dm = brands.findIndex((b, i) => b.classList.contains('brand--dry-meat') && geo[i].c >= mid);
+        idx = dm >= 0 ? dm : Math.max(0, geo.findIndex(g => g.c >= mid)) % n;
         x = mid - geo[idx].c; phase = 'pause'; elapsed = 0;
       }
       if (!reduce && !hover) {
