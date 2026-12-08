@@ -79,6 +79,14 @@ em { font-style: normal; color: var(--gray); }
 .pill__logo { font: 300 20px var(--display); letter-spacing: .02em; text-decoration: none; }
 .pill__logo span { color: var(--gray); }
 .pill__name { font: 400 11px var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--gray); white-space: nowrap; }
+/* Interruptor ES / EN */
+.lang { display: flex; align-items: center; gap: 7px; padding: 0 2px; font: 400 10px var(--display); letter-spacing: .16em; color: var(--gray); cursor: pointer; }
+.lang i { position: relative; width: 34px; height: 18px; border: 1px solid var(--gray); border-radius: 999px; transition: border-color .3s; }
+.lang i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--white); transition: transform .4s cubic-bezier(.65,0,.35,1); }
+.lang[aria-checked="true"] i::after { transform: translateX(16px); }
+.lang .lang__es, .lang[aria-checked="true"] .lang__en { color: var(--white); }
+.lang[aria-checked="true"] .lang__es { color: var(--gray); }
+.lang:hover i { border-color: var(--white); }
 .pill__btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--gray); display: grid; place-content: center; gap: 5px; }
 .pill__btn i { display: block; width: 16px; height: 1px; background: var(--white); transition: transform .3s; }
 .pill__btn[aria-expanded="true"] i:first-child { transform: translateY(3px) rotate(45deg); }
