@@ -910,3 +910,23 @@ em { font-style: normal; color: var(--gray); }
   .cv__open .open-badge i { background: #000; box-shadow: none; animation: none; width: 6px; height: 6px; }
 }
 .open-badge b { font-weight: 400; opacity: .6; }
+
+/* ===== GM. Studio: Cómo trabajamos ===== */
+.gms-proc { background: var(--black); color: var(--white); padding: clamp(80px, 10vw, 140px) 0; }
+.gms-proc .gms-kicker { color: var(--gray); }
+.gms-proc .gms-h2 { margin-bottom: 18px; }
+.gms-proc__lead { color: var(--gray); font-size: clamp(16px, 1.4vw, 19px); margin-bottom: clamp(32px, 4vw, 52px); }
+.gms-proc__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 24px); counter-reset: none; }
+.gms-proc__steps li { position: relative; padding: clamp(22px, 2.6vw, 32px); border: 1px solid var(--graphite); border-radius: 22px; background: #111; transition: background .3s, color .3s, border-color .3s; }
+.gms-proc__steps li:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+.gms-proc__steps li:hover p { color: var(--graphite); }
+.gms-proc__steps li:not(:last-child)::after { content: "→"; position: absolute; right: calc(-1 * clamp(14px, 2vw, 24px) / 2 - .45em); top: 50%; translate: 0 -50%; font: 400 18px var(--display); color: var(--gray); }
+.gms-proc__steps small { font: 400 12px ui-monospace, Menlo, monospace; color: var(--gray); }
+.gms-proc__steps h3 { font: 400 clamp(19px, 1.8vw, 24px)/1.1 var(--display); text-transform: uppercase; margin: 22px 0 10px; }
+.gms-proc__steps p { font-size: 15px; color: var(--gray); margin: 0; }
+.gms-proc__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(32px, 4vw, 48px); padding-top: clamp(24px, 3vw, 32px); border-top: 1px solid var(--graphite); }
+.gms-proc__foot p { color: var(--gray); max-width: 52ch; margin: 0; }
+.gms-proc__foot p b { color: var(--white); font-weight: 500; }
+.gms-proc__foot .cv-link { margin-top: 0; }
+@media (max-width: 900px) { .gms-proc__steps { grid-template-columns: 1fr 1fr; } .gms-proc__steps li::after { display: none; } }
+@media (max-width: 560px) { .gms-proc__steps { grid-template-columns: 1fr; } }
