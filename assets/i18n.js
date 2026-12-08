@@ -47,8 +47,8 @@
 
     // Inicio: GM. Studio
     'Qué puedo hacer por tu marca': 'What I can do for your brand',
-    'Marketing y contenido': 'Marketing and content',
-    'pensado para crecer': 'built to grow',
+    'Marketing y contenido con estrategia': 'Strategy-driven marketing and content',
+    '& pensado para crecer': '& built to grow',
     'Estrategia, contenido e identidad': 'Strategy, content and identity',
     'Conocé GM. Studio →': 'Discover GM. Studio →',
     'Cada publicación tiene un porqué': 'Every post has a reason why',
