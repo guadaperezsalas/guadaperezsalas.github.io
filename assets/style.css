@@ -447,6 +447,9 @@ em { font-style: normal; color: var(--gray); }
 .case__next-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: clamp(64px, 9vw, 110px); }
 .cv-link--light { background: transparent; border: 1px solid #3a3a3b; margin-top: 0; }
 .cv-link--light:hover { background: var(--white); color: var(--black); }
+.case__next-links { align-items: center; }
+.cv-link--main { background: var(--white); color: var(--black); border-color: var(--white); padding: 17px 36px; font-size: 14px; font-weight: 600; }
+.cv-link--main:hover { background: var(--gray-light); border-color: var(--gray-light); }
 
 /* Resumen del caso en la portada */
 
