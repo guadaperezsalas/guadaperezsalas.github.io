@@ -129,7 +129,7 @@
     'Acompaño': 'I support',
     'Estrategias de contenido, branding y acciones de marketing que también salen a la calle, en eventos.': 'Content strategy, branding and marketing actions that also hit the streets, at events.',
     'Diseño mis propias piezas gráficas y videos, para que cada marca se vea coherente en todas sus redes.': 'I design my own graphics and videos, so every brand looks consistent across all its channels.',
-    'Marcas comerciales y personales de profesionales, desde la agencia y desde mi propio estudio.': 'Commercial brands and professionals’ personal brands, from the agency and from my own studio.',
+    'Marcas comerciales y personales de profesionales, hoy desde GM. Studio, mi propio estudio.': 'Commercial brands and professionals’ personal brands, today through GM. Studio, my own studio.',
     'Ideas con estrategia para marcas con propósito.': 'Strategic ideas for purpose-driven brands.',
     'Guadalupe M. Pérez Salas | Portfolio & CV': 'Guadalupe M. Pérez Salas | Portfolio & Resume',
     'Portfolio de Guadalupe Pérez Salas, Licenciada en Marketing, Community Manager & Content Creator y Founder de GM Studio. Tucumán, Argentina.': 'Portfolio of Guadalupe Pérez Salas, BA in Marketing, Community Manager & Content Creator and Founder of GM Studio. Tucumán, Argentina.',
