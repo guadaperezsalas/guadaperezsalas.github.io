@@ -312,6 +312,43 @@
       .forEach(el => { el.classList.add('reveal'); io.observe(el); });
   }
 
+  /* ---------- Contadores: años, marcas, rubros y resultados cuentan desde 0
+     cuando su sección está por entrar en pantalla (los años, como 2025, quedan fijos) ---------- */
+  const nums = [...document.querySelectorAll('.stats strong, .gms-hero__facts strong, .kpis strong')]
+    .map(el => {
+      const m = el.textContent.trim().match(/^([^\d]*)(\d+(?:[.,]\d+)?)(.*)$/);
+      if (!m) return null;
+      const value = parseFloat(m[2].replace(',', '.'));
+      if (value >= 1900 && value <= 2100 && !m[1] && !m[3]) return null;
+      const dec = (m[2].split(/[.,]/)[1] || '').length;
+      return { el, pre: m[1], value, dec, sep: m[2].includes(',') ? ',' : '.', suf: m[3], text: el.textContent };
+    })
+    .filter(Boolean);
+  if (nums.length && !reduce && 'IntersectionObserver' in window) {
+    const fmt = (n, v) => n.pre + v.toFixed(n.dec).replace('.', n.sep) + n.suf;
+    const run = n => {
+      const t0 = performance.now(), dur = 1700;
+      const step = now => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+        n.el.textContent = k < 1 ? fmt(n, n.value * e) : n.text;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    nums.forEach(n => {
+      n.el.style.fontVariantNumeric = 'tabular-nums';
+      n.el.textContent = fmt(n, 0);
+    });
+    const cio = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        cio.unobserve(e.target);
+        nums.filter(n => n.el === e.target).forEach(run);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    nums.forEach(n => cio.observe(n.el));
+  }
+
   /* ---------- Botón "Descargar PDF" del CV ---------- */
   document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
 
