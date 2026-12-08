@@ -16,20 +16,11 @@
     loader.remove();
   } else {
     document.body.classList.add('is-loading');
-    const count = loader.querySelector('.loader__count');
-    const bar = loader.querySelector('.loader__bar span');
-    const start = performance.now(), dur = 1600;
+    // la animación del logo dura ~2,4 s; después la pantalla sube
     let done = false;
-    const tick = now => {
-      if (done) return;
-      const p = Math.min((now - start) / dur, 1);
-      const v = Math.round(100 * (1 - Math.pow(1 - p, 3)));
-      count.textContent = v;
-      bar.style.width = v + '%';
-      if (p < 1) requestAnimationFrame(tick); else { done = true; setTimeout(finish, 250); }
-    };
-    requestAnimationFrame(tick);
-    loader.querySelector('.loader__skip').addEventListener('click', () => { done = true; finish(); });
+    const end = () => { if (done) return; done = true; finish(); };
+    setTimeout(end, 2900);
+    loader.querySelector('.loader__skip').addEventListener('click', end);
   }
 
   /* ---------- Menú ---------- */
