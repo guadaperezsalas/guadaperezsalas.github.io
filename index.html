@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261208020601">
+  <link rel="stylesheet" href="assets/style.css?v=20261208021044">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -21,8 +21,16 @@
   <!-- ============ PANTALLA DE CARGA ============ -->
   <div class="loader" aria-hidden="true">
     <div class="loader__logo">
-      <img class="lg lg--g" src="assets/gm-studio/gm-logo-white.png" alt="">
-      <img class="lg lg--m" src="assets/gm-studio/gm-logo-white.png" alt="">
+      <svg class="loader__svg" viewBox="0 0 680 470" aria-hidden="true">
+        <defs>
+          <mask id="lgDraw" maskUnits="userSpaceOnUse" x="0" y="0" width="680" height="470">
+            <path class="d d1" pathLength="1" d="M332.6 110.4 A163 163 0 1 0 279.0 342.7"/>
+            <path class="d d2" pathLength="1" d="M168 211 H318"/>
+            <path class="d d3" pathLength="1" d="M310.5 470 V152 L478.2 369.8 L644.5 152 V470"/>
+          </mask>
+        </defs>
+        <image href="assets/gm-studio/gm-logo-white.png" width="680" height="470" mask="url(#lgDraw)"/>
+      </svg>
       <img class="lg lg--s" src="assets/gm-studio/gm-logo-white.png" alt="">
     </div>
     <button class="loader__skip" type="button">Saltar</button>
@@ -695,6 +703,6 @@
 
   </main>
 
-  <script src="assets/main.js?v=20261208020601"></script>
+  <script src="assets/main.js?v=20261208021044"></script>
 </body>
 </html>

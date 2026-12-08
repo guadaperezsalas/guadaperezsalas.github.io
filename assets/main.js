@@ -16,10 +16,10 @@
     loader.remove();
   } else {
     document.body.classList.add('is-loading');
-    // la animación del logo dura ~2,4 s; después la pantalla sube
+    // la animación del logo dura ~3,1 s; después la pantalla sube
     let done = false;
     const end = () => { if (done) return; done = true; finish(); };
-    setTimeout(end, 2900);
+    setTimeout(end, 3700);
     loader.querySelector('.loader__skip').addEventListener('click', end);
   }
 
