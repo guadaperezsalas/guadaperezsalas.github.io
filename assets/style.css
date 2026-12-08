@@ -614,7 +614,7 @@ em { font-style: normal; color: var(--gray); }
 .vcar__track { list-style: none; will-change: transform; }
 .vcar__track.is-moving { transition: transform .9s cubic-bezier(.65, 0, .35, 1); }
 .vcar__item { height: var(--row); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 8px; }
-.vcar__item span { font: 400 clamp(20px, 4vw, 60px)/1.1 var(--display); text-transform: uppercase; color: var(--gray); padding: .16em .55em .08em;
+.vcar__item span { font: 400 clamp(20px, 4vw, 60px)/1.1 var(--display); text-transform: uppercase; color: var(--gray); padding: .3em .55em .22em;
   transform: scale(.7); opacity: .7;
   background: linear-gradient(var(--black), var(--black)) left center / 0% 100% no-repeat;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
