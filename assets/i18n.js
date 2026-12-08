@@ -121,6 +121,7 @@
     'Ver mi CV': 'See my résumé',
     'Ver CV': 'View résumé',
     'Contactame': 'Contact me',
+    'Diseño de posteos e historias': 'Post and story design',
     "Está muy bueno lo que vas haciendo. ¡Seguí con total libertad y confianza plena!": "What you're doing is really good. Keep going with total freedom and full trust!",
     "“La verdad que está muy bueno lo que vas haciendo, Guada. ¡Seguí con total libertad y confianza plena!”": "“Honestly, what you're doing is really good, Guada. Keep going with total freedom and full trust!”",
     'Cliente · Snack proteico': 'Client · Protein snack',
