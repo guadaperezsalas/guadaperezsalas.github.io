@@ -297,7 +297,7 @@
     '¿Querés ver más?': 'Want to see more?',
     '← Otros proyectos': '← Other projects',
     'Volver al portfolio ↑': 'Back to portfolio ↑',
-    'Dry Meat — Caso de estudio · Guadalupe Pérez Salas': 'Dry Meat — Case study · Guadalupe Pérez Salas',
+    'Dry Meat — Caso de estudio · Guadalupe M. Pérez Salas': 'Dry Meat — Case study · Guadalupe M. Pérez Salas',
     'Plan de posicionamiento de Dry Meat en el mercado tucumano y campaña Modo Dry. Trabajo Final Integrador de la Licenciatura en Marketing.': 'Dry Meat positioning plan for the Tucumán market and the Modo Dry campaign. Final Capstone Project for the BA in Marketing.',
 
     // CV
