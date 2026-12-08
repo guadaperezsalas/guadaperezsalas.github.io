@@ -978,3 +978,10 @@ em { font-style: normal; color: var(--gray); }
   .result__txt { font-size: 13px; }
 }
 .result__via { font-size: 12px; color: var(--muted); margin-top: -4px; }
+.result__extra { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--gray-light); font-size: 13px; line-height: 1.45; color: var(--graphite); }
+.result { align-content: start; }
+@media print {
+  .cv__jobs > li { padding-bottom: 6px; }
+  .cv__jobs > li + li { padding-top: 6px; }
+  .cv__jobs ul li { margin-bottom: 2px; line-height: 1.38; }
+}
