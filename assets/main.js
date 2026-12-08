@@ -9,24 +9,25 @@
   const pillIn = (delay) => {
     const pill = document.querySelector('.pill');
     if (!pill || !pill.animate) return;
-    const logo = pill.querySelector('.pill__logo'), name = pill.querySelector('.pill__name'), btn = pill.querySelector('.pill__btn'), sw = pill.querySelector('.lang');
+    const logo = pill.querySelector('.pill__logo'), name = pill.querySelector('.pill__name'), btn = pill.querySelector('.pill__btn'), sw = document.querySelector('.lang-pill');
     const W = pill.offsetWidth, lw = logo.offsetWidth, small = lw + 42;
     const back = 'cubic-bezier(.34,1.56,.64,1)', inOut = 'cubic-bezier(.77,0,.18,1)';
     const OPEN = delay + 1050, opt = (d, dur, easing) => ({ delay: d, duration: dur, easing, fill: 'both' });
     pill.style.overflow = 'hidden';
-    [logo, name, btn, sw].forEach(el => { if (el) el.style.flexShrink = '0'; });
+    [logo, name, btn].forEach(el => { el.style.flexShrink = '0'; });
     logo.style.display = 'inline-block';
     const anims = [
       pill.animate([{ opacity: 0, transform: 'translateX(-50%) scale(.5)' }, { opacity: 1, transform: 'translateX(-50%) scale(1)' }], opt(delay, 700, back)),
       pill.animate([{ width: small + 'px', paddingRight: '20px' }, { width: small + 'px', paddingRight: '20px', offset: .001 }, { width: W + 'px', paddingRight: '7px' }], opt(OPEN, 1000, inOut)),
       logo.animate([{ transform: 'rotate(-90deg) scale(.4)' }, { transform: 'none' }], opt(delay + 100, 800, back)),
       name.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], opt(OPEN + 100, 1100, 'cubic-bezier(.45,0,.55,1)')),
-      ...[sw, btn].filter(Boolean).map((el, i) => el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], opt(OPEN + 500 + i * 80, 550, 'cubic-bezier(.22,1,.36,1)')))
+      btn.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], opt(OPEN + 500, 550, 'cubic-bezier(.22,1,.36,1)')),
+      ...(sw ? [sw.animate([{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1)' }], opt(OPEN + 950, 650, back))] : [])
     ];
     Promise.all(anims.map(a => a.finished)).then(() => {
       anims.forEach(a => a.cancel());
       pill.style.overflow = ''; logo.style.display = '';
-      [logo, name, btn, sw].forEach(el => { if (el) el.style.flexShrink = ''; });
+      [logo, name, btn].forEach(el => { el.style.flexShrink = ''; });
     }).catch(() => {});
   };
   const finish = () => {

@@ -419,22 +419,42 @@
     try { sessionStorage.setItem('gm-lang', to); } catch (e) {}
   };
 
-  // Interruptor ES / EN en la barra de arriba (al lado del botón del menú)
+  // Interruptor ES / EN: una cápsula aparte, del mismo estilo, a la derecha de la barra de arriba
+  // (en el celular, donde no entra al lado, queda justo debajo, sobre la derecha)
   const pill = document.querySelector('.pill');
   if (pill) {
+    const box = document.createElement('div');
+    box.className = 'lang-pill';
+    box.setAttribute('data-no-i18n', '');
     const sw = document.createElement('button');
     sw.type = 'button';
     sw.className = 'lang';
     sw.setAttribute('role', 'switch');
     sw.setAttribute('aria-checked', 'false');
-    sw.setAttribute('aria-label', 'Cambiar idioma');
-    sw.setAttribute('data-no-i18n', '');
+    sw.setAttribute('aria-label', 'Cambiar idioma · Change language');
     sw.innerHTML = '<span class="lang__es">ES</span><i aria-hidden="true"></i><span class="lang__en">EN</span>';
     sw.addEventListener('click', () => apply(lang === 'en' ? 'es' : 'en'));
-    pill.insertBefore(sw, pill.querySelector('.pill__btn'));
-    sw.setAttribute('aria-label', 'Cambiar idioma · Change language');
+    box.append(sw);
+    pill.after(box);
+    const place = () => {
+      const r = pill.getBoundingClientRect(), h = pill.offsetHeight, w = box.offsetWidth, gap = 10;
+      box.style.height = h + 'px';
+      const cx = innerWidth / 2, pw = pill.offsetWidth;
+      if (cx + pw / 2 + gap + w <= innerWidth - 12) {
+        box.style.left = (cx + pw / 2 + gap) + 'px';
+        box.style.top = '';
+        box.style.height = h + 'px';
+      } else {
+        box.style.left = (innerWidth - 12 - w) + 'px';
+        box.style.top = (18 + h + 8) + 'px';
+        box.style.height = Math.round(h * .72) + 'px';
+      }
+    };
+    place();
+    addEventListener('resize', place);
+    if (window.ResizeObserver) new ResizeObserver(place).observe(pill);
   }
-
+  
   window.gmI18n = { t: s => (lang === 'en' ? toEN(s) || s : s), get lang() { return lang; } };
 
   let saved = 'es';
