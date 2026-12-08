@@ -24,7 +24,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { background: var(--black); color: var(--white); font: 400 17px/1.7 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { font-variant-emoji: text; background: var(--black); color: var(--white); font: 400 17px/1.7 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 body.is-loading { overflow: hidden; }
 img, video { max-width: 100%; display: block; }
 a { color: inherit; }
@@ -195,7 +195,7 @@ em { font-style: normal; color: var(--gray); }
 .marquee { overflow: hidden; border-block: 1px solid var(--gray-light); padding: 22px 0; margin-bottom: clamp(48px, 7vw, 80px); background: var(--white); }
 .marquee__track { display: flex; width: max-content; animation: marquee 90s linear infinite; }
 .marquee__track span { font: 300 clamp(20px, 2.6vw, 30px) var(--display); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; padding: 0 28px; }
-.marquee__track span::after { content: "✦"; color: var(--gray); margin-left: 56px; font-size: .6em; vertical-align: middle; }
+.marquee__track span::after { content: "✦\FE0E"; color: var(--gray); margin-left: 56px; font-size: .6em; vertical-align: middle; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 .feature { background: var(--white); border: 1px solid var(--gray-light); border-radius: var(--radius); overflow: hidden; margin-bottom: 28px; }
@@ -448,7 +448,7 @@ em { font-style: normal; color: var(--gray); }
 
 .case__checks { margin: 18px 0 24px; }
 .case__checks li { position: relative; padding: 10px 0 10px 30px; border-bottom: 1px solid var(--gray-light); font-size: 15px; }
-.case__checks li::before { content: "✓"; position: absolute; left: 4px; top: 10px; color: var(--black); }
+.case__checks li::before { content: "✓\FE0E"; position: absolute; left: 4px; top: 10px; color: var(--black); }
 .case__chips { margin-bottom: 24px; }
 
 .stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--gray-light); border: 1px solid var(--gray-light); margin: 24px 0 10px; }
@@ -615,7 +615,8 @@ em { font-style: normal; color: var(--gray); }
 .puedo__big { font: 400 clamp(40px, 7.4vw, 112px)/.95 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: 18px 0 28px; max-width: 14ch; }
 .puedo__big u { text-decoration-thickness: .06em; text-underline-offset: .1em; }
 .puedo__tag { display: flex; align-items: center; gap: 12px; font: 400 13px/1 var(--display); letter-spacing: .2em; text-transform: uppercase; }
-.star { font-size: 22px; line-height: 1; }
+.star { font-size: 22px; line-height: 1; display: inline-flex; vertical-align: middle; }
+.star svg { display: block; }
 
 
 
@@ -774,7 +775,7 @@ em { font-style: normal; color: var(--gray); }
   mask-image: linear-gradient(90deg, transparent 0%, #000 42%), linear-gradient(transparent 0%, #000 10%); mask-composite: intersect;
   animation: bullIn 1.4s cubic-bezier(.2,.7,.2,1) .2s both; }
 .cv__head::after { content: ""; position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: 35%; background: linear-gradient(transparent, var(--black)); pointer-events: none; }
-@media (max-width: 640px) { .cv__photo { width: 115%; right: -40%; opacity: .35; } }
+@media (max-width: 640px) { .cv__photo { top: 96px; width: 96%; right: -22%; opacity: .42; } }
 @media (prefers-reduced-motion: reduce) { .cv__photo { animation: none; } }
 
 /* GM Studio: sección Instagram */

@@ -163,7 +163,7 @@
     'Cliente · Estética': 'Client · Aesthetics',
     'El estudio en Instagram.': 'The studio on Instagram.',
     'Historias destacadas': 'Story highlights',
-    'Seguir en Instagram ↗': 'Follow on Instagram ↗',
+    'Seguir en Instagram ↗︎': 'Follow on Instagram ↗︎',
     'Foto de perfil de GM. Studio': 'GM. Studio profile picture',
     '¿Tu marca es la próxima?': 'Is your brand next?',
     'GM. Studio, el estudio de marketing y diseño de Guadalupe Pérez Salas en Tucumán: servicios y marcas.': 'GM. Studio, the marketing and design studio of Guadalupe Pérez Salas in Tucumán: services and brands.',
