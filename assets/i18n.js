@@ -121,6 +121,8 @@
     'Ver mi CV': 'See my résumé',
     'Ver CV': 'View résumé',
     'Contactame': 'Contact me',
+    '“Me encantan las reuniones con ideas de marketing. ¡Súper interesantes los perfiles!”': '“I love meetings full of marketing ideas. Super interesting profiles!”',
+    'Cliente · Colchones & Sommiers': 'Client · Mattresses & Box Springs',
     'Branding e identidad de marca': 'Branding and brand identity',
     'Diseño de logo': 'Logo design',
     'Paleta de colores': 'Color palette',
