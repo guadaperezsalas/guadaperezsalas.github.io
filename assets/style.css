@@ -832,3 +832,10 @@ em { font-style: normal; color: var(--gray); }
   .case__results .kpis--3 strong { font-size: clamp(20px, 6.2vw, 26px); }
   .case__results .kpis--3 span { font-size: 11px; line-height: 1.25; display: block; margin-top: 4px; }
 }
+/* Dry Meat · 21K: texto a la izquierda, reel a la derecha */
+.case__split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 320px); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.case__split .case__video { margin: 6px 0 0; max-width: none; }
+@media (max-width: 640px) {
+  .case__split { grid-template-columns: 1fr; }
+  .case__split .case__video { max-width: 300px; margin: 8px auto 0; }
+}
