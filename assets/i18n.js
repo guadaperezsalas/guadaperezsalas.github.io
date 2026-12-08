@@ -119,7 +119,7 @@
     'Hablemos': 'Let’s talk',
     'Contame qué necesita tu marca y armamos juntas la estrategia.': 'Tell me what your brand needs and we’ll build the strategy together.',
     'Ver mi CV': 'See my résumé',
-    'Guadalupe Pérez Salas — Marketing & Contenido': 'Guadalupe Pérez Salas — Marketing & Content',
+    'Guadalupe M. Pérez Salas | Portfolio & CV': 'Guadalupe M. Pérez Salas | Portfolio & Resume',
     'Portfolio de Guadalupe Pérez Salas, Licenciada en Marketing, Community Manager & Content Creator y Founder de GM Studio. Tucumán, Argentina.': 'Portfolio of Guadalupe Pérez Salas, BA in Marketing, Community Manager & Content Creator and Founder of GM Studio. Tucumán, Argentina.',
 
     // GM. Studio
