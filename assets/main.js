@@ -35,15 +35,25 @@
   /* ---------- Menú ---------- */
   const btn = document.querySelector('.pill__btn');
   const menu = document.getElementById('menu');
+  let menuOpen = false, menuTimer = 0;
   const setMenu = open => {
+    menuOpen = open;
     btn.setAttribute('aria-expanded', open);
     btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    menu.hidden = !open;
+    clearTimeout(menuTimer);
+    if (open) {
+      menu.hidden = false;
+      void menu.offsetWidth;                 // fuerza el estado inicial antes de animar
+      menu.classList.add('is-open');
+    } else {
+      menu.classList.remove('is-open');
+      menuTimer = setTimeout(() => { if (!menuOpen) menu.hidden = true; }, 650);
+    }
     document.body.style.overflow = open ? 'hidden' : '';
   };
-  btn.addEventListener('click', () => setMenu(menu.hidden));
+  btn.addEventListener('click', () => setMenu(!menuOpen));
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) setMenu(false); });
 
   /* ---------- Frases del manifiesto ---------- */
   const manifesto = document.querySelector('.manifesto');
