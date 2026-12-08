@@ -153,8 +153,8 @@
   if (strip) {
     const track = strip.querySelector('.marquee__track');
     const brands = [...strip.querySelectorAll('.brand')];
-    const MOVE = 1300;       // ms que tarda en pasar de un logo al siguiente (arranca y frena suave)
-    const PAUSE = 1700;      // ms de pausa con el logo en el centro
+    const MOVE = 1050;       // ms que tarda en pasar de un logo al siguiente (arranca y frena suave)
+    const PAUSE = 1350;      // ms de pausa con el logo en el centro
     const PAUSE_DM = 4500;   // Dry Meat se queda más tiempo (así se puede ver y apretar el botón del proyecto final)
     const GROW = 1.0;        // cuánto se agranda el logo central (1.0 = el doble)
     const BLUR = 2;          // px de desenfoque de los logos que no están en el centro
