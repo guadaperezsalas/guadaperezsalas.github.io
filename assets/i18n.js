@@ -121,6 +121,7 @@
     'Ver mi CV': 'See my résumé',
     'Ver CV': 'View résumé',
     'Contactame': 'Contact me',
+    'Abierta a nuevas propuestas laborales': 'Open to new job opportunities',
     'Me gusta que las marcas digan algo.': 'I like brands that have something to say.',
     'Y que se note.': 'And make it show.',
     'Soy Guadalupe, Licenciada en Marketing por la UNSTA y fundadora de GM. Studio. Hace más de 2 años que acompaño marcas desde la primera idea hasta la última pieza publicada.': 'I’m Guadalupe, I hold a BA in Marketing from UNSTA and I founded GM. Studio. For over 2 years I’ve been working with brands from the very first idea to the last published piece.',
