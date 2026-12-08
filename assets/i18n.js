@@ -121,6 +121,8 @@
     'Ver mi CV': 'See my résumé',
     'Ver CV': 'View résumé',
     'Contactame': 'Contact me',
+    'Me encantan las reuniones con ideas de marketing. ¡Súper interesantes los perfiles!': 'I love meetings full of marketing ideas. Super interesting profiles!',
+    'Colchones & Sommiers': 'Mattresses & Box Springs',
     '×5,7': '×5.7',
     '300 → 1.708': '300 → 1,708',
     'Dry Meat en Instagram: de 300 a 1.708 seguidores desde que tomé la cuenta (×5,7). En sep.–oct. 2026: 223k reproducciones (+74%) y +545 seguidores.': 'Dry Meat on Instagram: from 300 to 1,708 followers since I took over the account (×5.7). Sep–Oct 2026: 223k views (+74%) and +545 followers.',
