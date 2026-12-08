@@ -453,6 +453,18 @@
     place();
     addEventListener('resize', place);
     if (window.ResizeObserver) new ResizeObserver(place).observe(pill);
+    // En celular, el interruptor solo está al inicio: se funde a medida que bajás
+    const fade = () => {
+      if (innerWidth > 640) { box.style.opacity = ''; box.style.translate = ''; box.style.pointerEvents = ''; box.style.visibility = ''; return; }
+      const k = Math.min(1, Math.max(0, scrollY / 160));
+      box.style.opacity = String(1 - k);
+      box.style.translate = `0 ${-10 * k}px`;
+      box.style.pointerEvents = k > .6 ? 'none' : '';
+      box.style.visibility = k >= 1 ? 'hidden' : '';
+    };
+    fade();
+    addEventListener('scroll', fade, { passive: true });
+    addEventListener('resize', fade);
   }
   
   window.gmI18n = { t: s => (lang === 'en' ? toEN(s) || s : s), get lang() { return lang; } };
