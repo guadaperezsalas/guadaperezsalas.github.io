@@ -867,3 +867,9 @@ em { font-style: normal; color: var(--gray); }
 /* Botones de WhatsApp con ícono */
 .wa-btn, .contact__links a.wa-btn { display: inline-flex; align-items: center; gap: .55em; }
 .wa-ico { flex: none; }
+
+/* Portada: frase para la agencia */
+.hero__pitch { margin-top: clamp(14px, 2vh, 22px); max-width: 34ch; font: 300 clamp(15px, 1.35vw, 19px)/1.45 var(--sans); color: var(--white); text-shadow: 0 2px 16px rgba(0,0,0,.5);
+  animation: heroUp 1s cubic-bezier(.2,.7,.2,1) 2.3s both; }
+.hero__pitch + .hero__cta { margin-top: 14px; }
+@media (prefers-reduced-motion: reduce) { .hero__pitch { animation: none; } }

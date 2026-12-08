@@ -368,3 +368,16 @@
   new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; upd(); }).observe(hero);
   new IntersectionObserver(([e]) => { atContact = e.isIntersecting; upd(); }, { threshold: 0.05 }).observe(contact);
 })();
+
+// Portada: los videos del mosaico se descargan y reproducen solo cuando están a la vista
+(() => {
+  const vids = document.querySelectorAll('.mosaic video[data-src]');
+  if (!vids.length) return;
+  const io = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting) {
+      if (!v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'auto'; }
+      v.play().catch(() => {});
+    } else if (!v.paused) v.pause();
+  }), { rootMargin: '0px 200px' });
+  vids.forEach(v => io.observe(v));
+})();

@@ -121,6 +121,7 @@
     'Ver mi CV': 'See my résumé',
     'Ver CV': 'View résumé',
     'Contactame': 'Contact me',
+    'Estrategia y contenido para marcas que quieren crecer en redes.': 'Strategy and content for brands that want to grow on social media.',
     'Guadalupe M. Pérez Salas | Portfolio & CV': 'Guadalupe M. Pérez Salas | Portfolio & Resume',
     'Portfolio de Guadalupe Pérez Salas, Licenciada en Marketing, Community Manager & Content Creator y Founder de GM Studio. Tucumán, Argentina.': 'Portfolio of Guadalupe Pérez Salas, BA in Marketing, Community Manager & Content Creator and Founder of GM Studio. Tucumán, Argentina.',
 
@@ -351,7 +352,7 @@
     '¿Querés ver mis trabajos?': 'Want to see my work?',
     'Ver portfolio': 'See portfolio',
     'Escribime': 'Write to me',
-    'CV — Guadalupe Pérez Salas': 'Résumé — Guadalupe Pérez Salas',
+    'CV — Guadalupe M. Pérez Salas': 'Résumé — Guadalupe M. Pérez Salas',
     'Curriculum vitae de Guadalupe M. Pérez Salas, Licenciada en Marketing, Community Manager & Content Creator y Founder de GM Studio.': 'Résumé of Guadalupe M. Pérez Salas, BA in Marketing, Community Manager & Content Creator and Founder of GM Studio.'
   };
 
