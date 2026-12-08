@@ -334,6 +334,7 @@
     'Toma de Decisiones Gerenciales': 'Managerial Decision-Making',
     'certificado': 'certificate',
     'Community Management & Publicidad': 'Community Management & Advertising',
+    'Marketing Digital: Community Manager y Publicidad': 'Digital Marketing: Community Manager & Advertising',
     'CoderHouse · certificado': 'CoderHouse · certificate',
     'Orientación en Ciencias Naturales': 'Natural Sciences track',
     'Eventos & participaciones': 'Events & participation',
