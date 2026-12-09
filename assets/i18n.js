@@ -121,7 +121,7 @@
     'Ver mi CV': 'See my résumé',
     'Ver CV': 'View résumé',
     'Contactame': 'Contact me',
-    'Vinos bien fríos': 'Chilled wines',
+    'Especial Salentein': 'Salentein special',
     'Tarjetas de agradecimiento': 'Thank-you cards',
     'Diseño y publicación de posteos e historias': 'Design and publishing of posts and stories',
     'Diseñé y publiqué contenido a demanda, según las necesidades de cada momento. Esta es una selección de mis piezas.': 'I designed and published on-demand content, based on the needs of each moment. This is a selection of my pieces.',
