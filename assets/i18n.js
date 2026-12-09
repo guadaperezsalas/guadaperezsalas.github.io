@@ -268,7 +268,7 @@
     'Abierta a nuevas propuestas laborales': 'Open to new job opportunities',
     'Me gusta que las marcas digan algo.': 'I like brands that have something to say.',
     'Y que se note.': 'And make it show.',
-    'Soy Guadalupe, Licenciada en Marketing por la UNSTA y fundadora de GM. Studio. Tengo más de 2 años de experiencia acompañando marcas desde la primera idea hasta la última pieza publicada.': 'I’m Guadalupe, I hold a BA in Marketing from UNSTA and I founded GM. Studio. I have over 2 years of experience supporting brands from the first idea to the last published piece.',
+    '¡Hola! Soy Guada, Licenciada en Marketing por la UNSTA y fundadora de GM. Studio. Tengo más de 2 años de experiencia acompañando marcas desde la primera idea hasta la última pieza publicada.': 'Hi! I’m Guada. I hold a BA in Marketing from UNSTA and I founded GM. Studio. I have over 2 years of experience supporting brands from the first idea to the last published piece.',
     'Pienso': 'I think',
     'Creo': 'I create',
     'Acompaño': 'I support',
