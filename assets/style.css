@@ -992,3 +992,23 @@ em { font-style: normal; color: var(--gray); }
   .cv__jobs > li + li { padding-top: 6px; }
   .cv__jobs ul li { margin-bottom: 2px; line-height: 1.38; }
 }
+
+/* PDF del CV: encabezado sin superposición con la foto y en 2 páginas */
+@media print {
+  @page { size: A4; margin: 12mm 13mm; }
+  .cv-page .cv__head > .wrap { padding-right: 52mm; }
+  .cv-page .cv__head .cv__photo { width: 50mm; top: -3mm; right: -4mm; }
+  .cv__name { font-size: 22pt; }
+  .cv__role { font-size: 8pt; line-height: 1.6; }
+  .cv__tagline { font-size: 9.5pt; }
+  .cv__when, .cv__rows span { font-size: 7.5pt; letter-spacing: .06em; white-space: nowrap; }
+  .cv__body { gap: 22px; padding-top: 14px; }
+  .cv__block + .cv__block { margin-top: 14px; }
+  .cv__jobs ul li, .cv__rows li, .cv__list li, .cv__main p { font-size: 9pt; line-height: 1.38; }
+  .cv__jobs > li, .cv__rows li { grid-template-columns: 72px 1fr; }
+  .cv__rows li { padding: 4px 0; }
+  .cv__jobs h3 { font-size: 10.5pt; }
+  .cv__jobs > li { break-inside: auto; }
+  .cv__jobs h3, .cv__org { break-after: avoid; }
+  .cv__jobs ul li { break-inside: avoid; }
+}
