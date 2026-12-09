@@ -337,7 +337,7 @@
     // Dry Meat
     'Caso Dry Meat': 'Dry Meat case',
     '← Volver a proyectos': '← Back to projects',
-    'Caso de estudio · Trabajo Final Integrador · Lic. en Marketing · 2026': 'Case study · Final Capstone Project · BA in Marketing · 2026',
+    'Proyecto final de tesis grupal · 2026': 'Group thesis final project · 2026',
     'Plan de posicionamiento en el mercado tucumano': 'Positioning plan for the Tucumán market',
     'Dry Meat es un emprendimiento tucumano dedicado a la elaboración y comercialización de snacks de carne vacuna deshidratada:': 'Dry Meat is a business from Tucumán that makes and sells dehydrated beef snacks:',
     'proteína real para personas en movimiento': 'real protein for people on the move',
