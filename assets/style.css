@@ -1090,3 +1090,7 @@ em { font-style: normal; color: var(--gray); }
 .pstack__ig { padding-block: 6px; margin-block: 2px -6px; }
 /* El "M." del título principal es solo para lectores de pantalla y buscadores: no hereda la animación */
 .hero__title .sr-only { animation: none; }
+
+/* Carrusel de frases: las que no están en foco, en un gris que se lee (contraste 3,6) y siguen apagadas frente a la activa */
+.vcar__item span { color: #7d7e7c; opacity: 1; }
+.vcar__item.is-center span { color: var(--white); }
