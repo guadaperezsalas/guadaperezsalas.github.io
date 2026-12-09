@@ -123,7 +123,7 @@
     'Contactame': 'Contact me',
     'Tarjetas de agradecimiento': 'Thank-you cards',
     'Diseño y publicación de posteos e historias': 'Design and publishing of posts and stories',
-    'Trabajamos a demanda, publicación por publicación, según lo que la marca necesitaba en cada momento: yo diseñaba y publicaba cada pieza. Acá reúno las que mejor muestran el estilo visual que desarrollé para Krea.': 'We worked on demand, post by post, based on what the brand needed at each moment: I designed and published every piece. Here I gather the ones that best show the visual style I developed for Krea.',
+    'Diseñé y publiqué contenido a demanda, según las necesidades de cada momento. Esta es una selección de mis piezas.': 'I designed and published on-demand content, based on the needs of each moment. This is a selection of my pieces.',
     'Contenido a demanda · Indumentaria': 'On-demand content · Apparel',
     'Tarjetas de agradecimiento por la compra para Krea Estilo': 'Thank-you cards for Krea Estilo purchases',
     '¡Excelente profesional! ¡Un placer trabajar con vos!': 'An excellent professional! A pleasure working with you!',
