@@ -121,6 +121,7 @@
     'Ver mi CV': 'See my résumé',
     'Ver CV': 'View résumé',
     'Contactame': 'Contact me',
+    'Reel de Hills 2110: Especial Salentein': 'Hills 2110 reel: Salentein special',
     'Especial Salentein': 'Salentein special',
     'Tarjetas de agradecimiento': 'Thank-you cards',
     'Diseño y publicación de posteos e historias': 'Design and publishing of posts and stories',
