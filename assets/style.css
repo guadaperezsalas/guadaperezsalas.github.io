@@ -1,11 +1,5 @@
-/* ===== Tipografías de marca =====
-   Kiona (títulos) y Garet (textos). Si tenés los archivos, copialos en
-   assets/fonts/ con estos nombres y se usan automáticamente:
-     Kiona-Regular.woff2 · Garet-Book.woff2 · Garet-Heavy.woff2
-   Mientras tanto se usan Josefin Sans y Outfit, que son muy parecidas. */
-@font-face { font-family: "Kiona"; src: local("Kiona"), local("Kiona Regular"), url("fonts/Kiona-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Garet"; font-weight: 400; src: local("Garet Book"), local("Garet-Book"), url("fonts/Garet-Book.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Garet"; font-weight: 700; src: local("Garet Heavy"), local("Garet-Heavy"), url("fonts/Garet-Heavy.woff2") format("woff2"); font-display: swap; }
+/* ===== Tipografías =====
+   Josefin Sans (títulos) y Outfit (textos): equivalentes web de las fuentes de marca (Kiona y Garet, de Canva). */
 
 /* ===== Paleta de marca ===== */
 :root {
@@ -20,8 +14,8 @@
   --paper: #f1f0ee;
   --muted: #636462;
   --radius: 6px;
-  --display: "Kiona", "Josefin Sans", "Outfit", sans-serif;
-  --sans: "Garet", "Outfit", system-ui, -apple-system, sans-serif;
+  --display: "Josefin Sans", "Outfit", sans-serif;
+  --sans: "Outfit", system-ui, -apple-system, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
