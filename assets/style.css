@@ -682,6 +682,10 @@ em { font-style: normal; color: var(--gray); }
 .gms-brand__body { display: grid; gap: 14px; }
 .gms-brand__media { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
 .gms-brand__media img { aspect-ratio: 4/5; object-fit: cover; border-radius: 8px; width: 100%; }
+.gms-brand__note { max-width: 62ch; margin: -4px 0 16px; font-size: 13px; line-height: 1.5; color: var(--gray); }
+.gms-brand__feature { grid-column: span 2; grid-row: span 2; position: relative; margin: 0; }
+.gms-brand__media .gms-brand__feature img { height: 100%; aspect-ratio: auto; }
+.gms-brand__feature figcaption { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,.72); color: #fff; font: 400 10px ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; padding: 5px 8px; border-radius: 6px; }
 .gms-brand__quote { background: var(--graphite); color: var(--white); border-radius: 18px; padding: clamp(18px, 2.4vw, 28px); }
 .gms-brand__quote blockquote { font: 300 clamp(20px, 2vw, 28px)/1.2 var(--display); }
 .gms-brand__quote figcaption { margin-top: 12px; font: 400 11px ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--gray); }
