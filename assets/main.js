@@ -31,6 +31,7 @@
     }).catch(() => {});
   };
   const finish = () => {
+    goKeep();
     pillIn(450);
     loader.classList.add('is-done');
     document.body.classList.remove('is-loading');
@@ -38,12 +39,27 @@
   };
   let seen = false;
   try { seen = sessionStorage.getItem('gm-loaded') === '1'; sessionStorage.setItem('gm-loaded', '1'); } catch (e) {}
+  // Al actualizar la página la animación vuelve a aparecer, y al terminar
+  // el lector queda en el mismo lugar donde estaba.
+  const navEntry = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  const isReload = navEntry.type === 'reload' || (performance.navigation && performance.navigation.type === 1);
+  if (isReload) seen = false;
+  const yKey = 'gm-y:' + location.pathname;
+  addEventListener('pagehide', () => { try { sessionStorage.setItem(yKey, String(Math.round(scrollY))); } catch (e) {} });
+  let keepY = 0;
+  if (loader && isReload && !reduce) {
+    try { keepY = +sessionStorage.getItem(yKey) || 0; } catch (e) {}
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  }
+  const goKeep = () => { if (keepY) window.scrollTo({ top: keepY, left: 0, behavior: 'instant' }); };
   if (!loader) {
     // páginas sin pantalla de carga (por ejemplo, cv.html)
   } else if (seen || reduce) {
     loader.remove();
   } else {
     document.body.classList.add('is-loading');
+    goKeep();
+    addEventListener('load', goKeep, { once: true });
     // Un trazo entra volando desde la izquierda y, sin cortar, escribe la G y la M
     // (las máscaras descubren las letras reales por donde pasa la lapicera).
     // Después STUDIO choca contra la M y la pantalla sube.
