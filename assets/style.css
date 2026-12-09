@@ -159,7 +159,6 @@ em { font-style: normal; color: var(--gray); }
 
 /* ===== Manifiesto ===== */
 .manifesto { height: 320vh; position: relative; background: var(--black); }
-@media (max-width: 640px) { .manifesto { height: 190vh; } }
 .manifesto__sticky { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; text-align: center; padding: 0 16px; }
 .manifesto__line {
   grid-area: 1 / 1; font: 300 clamp(30px, 6vw, 76px)/1.1 var(--display); text-transform: uppercase; letter-spacing: .04em;
