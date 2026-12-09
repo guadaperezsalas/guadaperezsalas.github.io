@@ -218,6 +218,9 @@
       const mv = modal.querySelector('video');
       mv.src = v.getAttribute('src');
       mv.poster = v.poster;
+      const info = card.querySelector('.vcard__info');
+      const name = info ? [...info.children].map(e => e.textContent.trim()).join(' · ') : (v.getAttribute('aria-label') || 'Video');
+      modal.setAttribute('aria-label', name); mv.setAttribute('aria-label', name);
       modal.showModal();
       mv.play().catch(() => {});
     });
@@ -425,9 +428,11 @@
       const fr = document.createElement('iframe');
       fr.className = 'vmodal__ig';
       fr.src = url;
-      fr.title = card.getAttribute('aria-label') || 'Reel de Instagram';
+      const info = card.querySelector('.vcard__info');
+      fr.title = info ? [...info.children].map(e => e.textContent.trim()).join(' · ') : (card.getAttribute('aria-label') || 'Reel de Instagram');
       fr.allow = 'autoplay; encrypted-media; picture-in-picture';
       fr.setAttribute('allowfullscreen', '');
+      modal.setAttribute('aria-label', fr.title);
       modal.classList.add('is-ig');
       modal.appendChild(fr);
       modal.showModal();

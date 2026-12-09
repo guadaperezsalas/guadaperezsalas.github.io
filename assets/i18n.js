@@ -121,6 +121,8 @@
     'Ver mi CV': 'See my résumé',
     'Ver CV': 'View résumé',
     'Contactame': 'Contact me',
+    'GM. Studio — Estudio de marketing y diseño en Tucumán': 'GM. Studio — Marketing and design studio in Tucumán',
+    'Dry Meat — Plan de posicionamiento y campaña Modo Dry': 'Dry Meat — Positioning plan and Modo Dry campaign',
     'Diseño gráfico': 'Graphic design',
     'Diseño gráfico de las piezas para feed y stories de dos marcas de salud y estética, a partir de la planificación de community management de cada una.': 'Graphic design of feed and story pieces for two health and aesthetics brands, based on each brand’s community management plan.',
     'Diseño gráfico · Feed y stories': 'Graphic design · Feed and stories',
