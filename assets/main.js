@@ -51,30 +51,38 @@
     const timers = [];
     const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); finish(); };
     const q = s => loader.querySelector(s);
-    const worm = q('#worm'), penG = q('#penG'), penM = q('#penM'), count = q('.loader__count');
+    const worm = q("#worm"), penG = q("#penG"), penM = q("#penM"), count = q(".loader__count");
+    // Copia blanca que sigue a la lapicera con un poco de retraso: el trazo nace lavanda y se va tiñendo de blanco
+    const penGw = q("#penGw"), penMw = q("#penMw");
     const len = p => p.getTotalLength();
     const Le = len(worm), Lg = len(penG), Lm = len(penM), SEG = 170;
     const D = Le + Lg + Lm;
-    const show = (p, a, b, L) => { p.style.strokeDasharray = `0 ${a} ${Math.max(0, b - a)} ${L + 99}`; };
-    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    const T0 = 150, TW = 2400;
+    const show = (p, a, b, L) => { if (p) p.style.strokeDasharray = `0 ${a} ${Math.max(0, b - a)} ${L + 99}`; };
+    // Arranca suave y llega al final a toda velocidad (sin frenar en la M)
+    const ease = x => .45 * x + .55 * (1 - Math.cos(x * Math.PI / 2));
+    const T0 = 150, TW = 1900, LAG = 380, END = T0 + TW + LAG + 650;
+    const draw = (d, gp, mp) => {
+      show(gp, 0, Math.min(Lg, Math.max(0, d - Le)), Lg);
+      show(mp, 0, Math.min(Lm, Math.max(0, d - Le - Lg)), Lm);
+    };
     const start = performance.now();
     const tick = now => {
       const t = now - start;
       const k = Math.min(1, Math.max(0, (t - T0) / TW));
-      const d = D * (.15 * k + .85 * ease(k));
+      const kw = Math.min(1, Math.max(0, (t - T0 - LAG) / TW));
+      const d = D * ease(k), dw = D * ease(kw);
       const head = Math.min(d, Le), tail = Math.max(0, d - SEG);
       worm.style.opacity = head > tail ? 1 : 0;
       show(worm, tail, head, Le);
-      show(penG, 0, Math.min(Lg, Math.max(0, d - Le)), Lg);
-      show(penM, 0, Math.min(Lm, Math.max(0, d - Le - Lg)), Lm);
-      count.textContent = String(Math.min(100, Math.round(t / 37))).padStart(3, '0');
-      if (t < 3800) raf = requestAnimationFrame(tick);
+      draw(d, penG, penM);
+      draw(dw, penGw, penMw);
+      count.textContent = String(Math.min(100, Math.round(t / (END - 300) * 100))).padStart(3, "0");
+      if (t < END) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    timers.push(setTimeout(() => loader.classList.add('is-studio'), T0 + TW + 100));
-    timers.push(setTimeout(() => loader.classList.add('is-hit'), T0 + TW + 470));
-    timers.push(setTimeout(end, 4000));
+    timers.push(setTimeout(() => loader.classList.add("is-studio"), T0 + TW - 120));
+    timers.push(setTimeout(() => loader.classList.add("is-hit"), T0 + TW + 250));
+    timers.push(setTimeout(end, END));
     q('.loader__skip').addEventListener('click', end);
   }
 

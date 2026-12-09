@@ -1013,3 +1013,74 @@ em { font-style: normal; color: var(--gray); }
   .cv__jobs ul li { break-inside: avoid; }
   .cv__open { display: none !important; }
 }
+
+/* Acentos lavanda (#D2C3F6): detalles chicos sobre la paleta negro / grafito / gris / blanco */
+:root { --lav: #D2C3F6; --lav-soft: rgba(210,195,246,.18); }
+
+/* Selección de texto */
+::selection { background: var(--lav); color: #000; }
+
+/* El punto de "GM." en lavanda */
+.pill__logo span, .fb__gm i { color: var(--lav); }
+.fb__gm { opacity: 1; }
+
+/* Etiquetas de sección con un puntito lavanda */
+.label::before, .gms-kicker::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--lav); margin-right: 10px; vertical-align: .12em; }
+
+/* "Abierta a nuevas propuestas": punto que late en lavanda */
+.open-badge { border-color: rgba(210,195,246,.6); }
+.open-badge i { background: var(--lav); animation-name: openPulseLav; }
+@keyframes openPulseLav { 0% { box-shadow: 0 0 0 0 rgba(210,195,246,.7); } 70%, 100% { box-shadow: 0 0 0 9px rgba(210,195,246,0); } }
+
+/* Botones: al pasar el mouse se llenan de lavanda */
+.hero__btn:hover, .hero__btn--fill:hover, .cv-link--light:hover, .cv-link:hover { background: var(--lav); border-color: var(--lav); color: #000; }
+.puedo__cta:hover { background: var(--lav); color: #000; }
+
+/* Videos: filtro activo y botón de play */
+.vfilter__btn[aria-pressed="true"] { background: var(--lav); border-color: var(--lav); color: #000; }
+.vfilter__btn:hover { border-color: var(--lav); color: var(--lav); }
+.vcard__play { background: var(--lav); }
+
+/* Carruseles: contador y @ de Instagram */
+.pstack__n { color: var(--lav) !important; }
+.pstack__ig:hover { color: var(--lav); }
+
+/* Resultados: el ×4 / ×2 resaltado como con marcador */
+.result__big { display: inline-block; justify-self: start; background: linear-gradient(transparent 58%, var(--lav) 58%, var(--lav) 90%, transparent 90%); padding: 0 .08em; }
+
+/* Feedback: las tarjetas claras pasan a lavanda */
+.fb--lav { --fb-bg: var(--lav); --fb-fg: #000; --fb-mark: rgba(255,255,255,.6); --fb-soft: #4a4458; }
+.fb--lav .fb__gm i { color: #000; }
+
+/* "Lo que puedo hacer": subrayado lavanda */
+.puedo__big u { text-decoration-color: var(--lav); text-decoration-thickness: .1em; }
+
+/* Menú e idioma */
+.menu a:hover { color: var(--lav); }
+.pill__btn:hover { border-color: var(--lav); }
+.lang[aria-checked="true"] i::after { background: var(--lav); }
+
+/* Foco con teclado */
+:focus-visible { outline-color: var(--lav) !important; }
+
+/* GM. Studio */
+.gms-hero__line i { background: var(--lav); }
+.gms-brand__quote { box-shadow: inset 3px 0 0 var(--lav); }
+.gms-brand__did li:hover { border-color: var(--lav); background: var(--lav-soft); }
+
+.hero__role::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--lav); margin-right: 10px; vertical-align: .15em; }
+
+/* Patrón GM: algunas formas se tiñen de lavanda y vuelven al gris */
+.gms-hero__pattern { background-image: url(gm-studio/pattern-lav.svg); background-size: 360px 240px; animation-name: gmsDriftLav; }
+.gms-band { background-image: url(gm-studio/pattern-lav.svg); background-size: auto 100%; background-repeat: repeat-x; animation-name: gmsBandLav; }
+@keyframes gmsDriftLav { to { -webkit-mask-position: 360px 240px; mask-position: 360px 240px; background-position: 360px 240px; } }
+@keyframes gmsBandLav { to { -webkit-mask-position: calc(var(--h) * -1.5) 0; mask-position: calc(var(--h) * -1.5) 0; background-position: calc(var(--h) * -1.5) 0; } }
+@media (prefers-reduced-motion: reduce) { .gms-hero__pattern, .gms-band { background-image: none; } }
+
+/* Animación de inicio: el logo GM se dibuja en lavanda y al final se tiñe de blanco */
+.worm { stroke: var(--lav); }
+.loader .lg-fill { fill: var(--lav); }
+.loader .lg-white { fill: var(--white); }
+.loader .lg--s .lg-fill { transition: fill .6s ease .1s; }
+.loader.is-hit .lg--s .lg-fill { fill: var(--white); }
+@media print { .label::before, .gms-kicker::before, .hero__role::before { display: none; } }
