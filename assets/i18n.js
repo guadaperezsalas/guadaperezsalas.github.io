@@ -121,6 +121,8 @@
     'Ver mi CV': 'See my résumé',
     'Ver CV': 'View résumé',
     'Contactame': 'Contact me',
+    '¡Excelente profesional! ¡Un placer trabajar con vos!': 'An excellent professional! A pleasure working with you!',
+    '“¡Excelente profesional! ¡Un placer trabajar con vos!”': '“An excellent professional! A pleasure working with you!”',
     '×4': '×4',
     '300 → 1.195': '300 → 1,195',
     'seguidores mientras manejé la cuenta': 'followers while I managed the account',

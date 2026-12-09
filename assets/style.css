@@ -685,6 +685,7 @@ em { font-style: normal; color: var(--gray); }
 .gms-brand__quote { background: var(--graphite); color: var(--white); border-radius: 18px; padding: clamp(18px, 2.4vw, 28px); }
 .gms-brand__quote blockquote { font: 300 clamp(20px, 2vw, 28px)/1.2 var(--display); }
 .gms-brand__quote figcaption { margin-top: 12px; font: 400 11px ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--gray); }
+.gms-brand__quote + .gms-brand__quote { margin-top: 12px; }
 .gms-brand__body .gms-brand__media + .gms-brand__quote { padding: 14px 18px; }
 .gms-brand__body .gms-brand__media + .gms-brand__quote blockquote { font-size: 17px; }
 
