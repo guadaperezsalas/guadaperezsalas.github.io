@@ -152,7 +152,7 @@
     const cards = [...deck.querySelectorAll('.pstack__card')];
     const out = stack.querySelector('.pstack__n');
     const n = cards.length;
-    let top = 0, busy = false;
+    let top = 0, busy = false, seen = false;
     const layout = () => {
       cards.forEach((c, i) => {
         const pos = (i - top + n) % n;
@@ -165,7 +165,7 @@
         // carga la imagen recién cuando la carta está por aparecer
         if (pos < FAN.length + 1) { const img = c.querySelector("[data-src]"); if (img) { img.src = img.dataset.src; img.removeAttribute("data-src"); } }
         const v = c.querySelector("video");
-        if (v) { if (pos === 0 && !reduce) v.play().catch(() => {}); else v.pause(); }
+        if (v) { if (pos === 0 && !reduce && seen) v.play().catch(() => {}); else v.pause(); }
       });
       if (out) out.textContent = top + 1;
     };
@@ -202,6 +202,8 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
     });
     layout();
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; layout(); }, { rootMargin: '200px 0px' }).observe(stack);
+    else { seen = true; layout(); }
   });
 
   /* ---------- Redes: videos (vista previa al pasar el mouse + reproductor grande) ---------- */
@@ -466,4 +468,13 @@
   });
   if (more) more.querySelector('button').addEventListener('click', () => apply('all', true));
   apply('all', false);
+})();
+
+// Portadas de los videos de redes: se cargan recién cuando están por aparecer en pantalla
+(() => {
+  const vids = document.querySelectorAll('video[data-poster]');
+  const set = v => { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); };
+  if (!('IntersectionObserver' in window)) { vids.forEach(set); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { set(e.target); io.unobserve(e.target); } }), { rootMargin: '600px 0px' });
+  vids.forEach(v => io.observe(v));
 })();

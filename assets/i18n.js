@@ -121,6 +121,8 @@
     'Ver mi CV': 'See my résumé',
     'Ver CV': 'View résumé',
     'Contactame': 'Contact me',
+    'Proyecto de posicionamiento: Caso Dry Meat': 'Positioning project: Dry Meat case',
+    'Proyecto de posicionamiento: Caso Dry Meat →': 'Positioning project: Dry Meat case →',
     'GM. Studio — Estudio de marketing y diseño en Tucumán': 'GM. Studio — Marketing and design studio in Tucumán',
     'Dry Meat — Plan de posicionamiento y campaña Modo Dry': 'Dry Meat — Positioning plan and Modo Dry campaign',
     'Diseño gráfico': 'Graphic design',
