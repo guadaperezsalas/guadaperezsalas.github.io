@@ -18,7 +18,7 @@
   --lav: #D2C3F6;            /* lavanda: color de acento de GM. Studio */
   --lav-soft: rgba(210,195,246,.18);
   --paper: #f1f0ee;
-  --muted: #6e6f6d;
+  --muted: #636462;
   --radius: 6px;
   --display: "Kiona", "Josefin Sans", "Outfit", sans-serif;
   --sans: "Garet", "Outfit", system-ui, -apple-system, sans-serif;
@@ -506,7 +506,7 @@ em { font-style: normal; color: var(--gray); }
 /* ===== Redes sociales: mazos de piezas (publicaciones e historias) ===== */
 .social__label { margin: clamp(48px, 7vw, 80px) 0 28px; }
 .social__label:first-of-type { margin-top: 0; }
-.social__label span { color: var(--muted); letter-spacing: .16em; }
+.social__label span { color: var(--gray); letter-spacing: .16em; }
 .social__posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: clamp(48px, 6vw, 72px) clamp(32px, 4vw, 56px); }
 .social__stories { display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 64px); }
 
@@ -908,6 +908,7 @@ em { font-style: normal; color: var(--gray); }
 .hero__role .open-badge { margin-left: 12px; vertical-align: middle; }
 .cv__open { margin: -4px 0 18px; }
 .contact__open { margin: -14px 0 36px; }
+@media (max-width: 640px) { .contact__open .open-badge b, .contact__open .open-badge a { display: none; } }
 @media (max-width: 640px) {
   .hero__role .open-badge { display: flex; width: max-content; margin: 10px 0 0; font-size: 10px; letter-spacing: .12em; }
   .open-badge { font-size: 10px; letter-spacing: .12em; }
@@ -1062,7 +1063,7 @@ em { font-style: normal; color: var(--gray); }
 .lang[aria-checked="true"] i::after { background: var(--lav); }
 
 /* Foco con teclado */
-:focus-visible { outline-color: var(--lav) !important; }
+:focus-visible { outline: 2px solid var(--lav) !important; outline-offset: 2px !important; box-shadow: 0 0 0 6px var(--black) !important; }
 
 /* GM. Studio */
 .gms-hero__line i { background: var(--lav); }

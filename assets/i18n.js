@@ -452,7 +452,7 @@
     'Soy Community & Social Media Manager y me especializo en estrategia de contenido, branding e identidad visual, y tácticas de marketing en eventos. Tengo más de 2 años de experiencia entre agencia y GM. Studio, mi estudio propio, y en ese recorrido sumo 15 marcas comerciales y personales de profesionales.': 'I’m a Community & Social Media Manager specialized in content strategy, branding and visual identity, and event marketing tactics. I have over 2 years of experience between an agency and GM. Studio, my own studio, and along the way I’ve worked with 15 commercial brands and professionals’ personal brands.',
     'Me recibí de Licenciada en Marketing en la UNSTA y manejo herramientas de diseño para crear identidades de marca, piezas gráficas y contenido para redes.': 'I graduated with a BA in Marketing from UNSTA and I use design tools to create brand identities, graphic pieces and social media content.',
     '2025 — Actual': '2025 — Present',
-    'Founder & Directora Creativa': 'Founder & Creative Director',
+    'Fundadora & Directora Creativa': 'Founder & Creative Director',
     'Clientes en los rubros construcción, estética, salud, alimentación saludable (snacks proteicos), indumentaria y hogar.': 'Clients in construction, aesthetics, health, healthy food (protein snacks), apparel and home goods.',
     'Diseño e implementación de estrategias de contenido y branding, con calendarización de contenido mensual y lineamientos de identidad visual para cada marca.': 'Design and implementation of content and branding strategies, with monthly content scheduling and visual identity guidelines for each brand.',
     'Consultora de Marketing de Influencers': 'Influencer Marketing Consultant',

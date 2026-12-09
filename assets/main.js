@@ -391,8 +391,9 @@
   const hero = document.querySelector('.hero');
   const contact = document.getElementById('contacto');
   if (!fab || !hero || !contact) return;
-  let pastHero = false, atContact = false;
-  const upd = () => fab.classList.toggle('is-on', pastHero && !atContact);
+  let pastHero = false, atContact = false, down = false, lastY = scrollY;
+  const upd = () => fab.classList.toggle('is-on', pastHero && !atContact && !down);
+  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - lastY) < 8) return; const d = y > lastY; lastY = y; if (d !== down) { down = d; upd(); } }, { passive: true });
   new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; upd(); }).observe(hero);
   new IntersectionObserver(([e]) => { atContact = e.isIntersecting; upd(); }, { threshold: 0.05 }).observe(contact);
 })();
