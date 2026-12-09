@@ -1011,4 +1011,5 @@ em { font-style: normal; color: var(--gray); }
   .cv__jobs > li { break-inside: auto; }
   .cv__jobs h3, .cv__org { break-after: avoid; }
   .cv__jobs ul li { break-inside: avoid; }
+  .cv__open { display: none !important; }
 }
