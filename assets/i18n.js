@@ -117,7 +117,7 @@
     // Inicio: contacto y pie
     '¿Tenés una marca en mente?': 'Have a brand in mind?',
     'Hablemos': 'Let’s talk',
-    'Contame qué necesita tu marca y armamos juntas la estrategia.': 'Tell me what your brand needs and we’ll build the strategy together.',
+    'Contame qué necesita tu marca y armamos juntos la estrategia.': 'Tell me what your brand needs and we’ll build the strategy together.',
     'Ver mi CV': 'See my résumé',
     'Ver CV': 'View résumé',
     'Contactame': 'Contact me',
