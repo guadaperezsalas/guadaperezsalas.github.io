@@ -415,7 +415,10 @@
   const vids = document.querySelectorAll('.mosaic video[data-src]');
   if (!vids.length) return;
   const c = navigator.connection;
-  if (c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ''))) return;
+  // Sin videos solo con "ahorro de datos" o 2G. Con conexión lenta (3G) esperan
+  // a que la página termine de cargar, así no le quitan velocidad.
+  if (c && (c.saveData || /(^|-)2g/.test(c.effectiveType || ''))) return;
+  const slow = !!(c && /3g/.test(c.effectiveType || ''));
   const start = () => { const io = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
     if (isIntersecting) {
       if (!v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'auto'; }
@@ -423,7 +426,8 @@
     } else if (!v.paused) v.pause();
   }), { rootMargin: '0px 200px' });
   vids.forEach(v => io.observe(v)); };
-  if (document.body.classList.contains('is-loading')) addEventListener('gm-intro-done', start, { once: true }); else start();
+  const begin = () => { if (document.body.classList.contains('is-loading')) addEventListener('gm-intro-done', start, { once: true }); else start(); };
+  if (slow && document.readyState !== 'complete') addEventListener('load', () => setTimeout(begin, 300), { once: true }); else begin();
 })();
 
 // Reels de Instagram: el reproductor de Instagram se carga solo al tocar la tarjeta
