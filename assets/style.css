@@ -1137,3 +1137,7 @@ em { font-style: normal; color: var(--gray); }
   .hero__pitch { margin-top: 10px; }
   .hero__open { margin-top: 10px; }
 }
+
+/* Mosaico de portada en AVIF: <picture> no altera el diseño */
+.tile picture { display: contents; }
+.brand picture, .gms-brand__logo picture { display: contents; }
