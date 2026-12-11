@@ -121,6 +121,8 @@
     'Ver mi CV': 'See my résumé',
     'Ver CV': 'View résumé',
     'Contactame': 'Contact me',
+    'Marca anterior': 'Previous brand',
+    'Marca siguiente': 'Next brand',
     'reproducciones en un mes': 'views in one month',
     'con contenido orgánico, antes de la campaña en Meta Ads': 'with organic content, before the Meta Ads campaign',
     'Del 11/09 al 11/10/2026: +1.1k visitas al perfil y +104 seguidores.': 'Sep 11 – Oct 11, 2026: +1.1k profile visits and +104 followers.',
