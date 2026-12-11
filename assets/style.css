@@ -1118,3 +1118,8 @@ em { font-style: normal; color: var(--gray); }
 .brands__arrow:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
 @media (max-width: 640px) { .brands__arrow { width: 38px; height: 38px; font-size: 17px; } }
 
+
+/* GM. Studio: bio de Instagram */
+.gms-ig__cat { color: var(--gray); font-size: 13px; margin-bottom: 2px; }
+.gms-ig__link { color: var(--lav); text-decoration: none; }
+.gms-ig__link:hover { text-decoration: underline; }
