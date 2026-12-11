@@ -256,12 +256,14 @@
     const GROW = 1.0;        // cuánto se agranda el logo central (1.0 = el doble)
     const BLUR = 2;          // px de desenfoque de los logos que no están en el centro
     const n = brands.length / 2;   // la tira está repetida dos veces
+    const K = Math.floor(n / 2);   // el logo del centro siempre tiene media tira a cada lado (nunca quedan huecos)
     let on = false, raf = 0, x = null, last = 0, hover = false, geo = [];
-    let idx = 0, phase = 'pause', elapsed = 0, from = 0;
+    let idx = 0, phase = 'pause', elapsed = 0, from = 0, refit = false, lastW = window.innerWidth;
     const measure = () => { geo = brands.map(b => ({ c: b.offsetLeft + b.offsetWidth / 2, w: b.offsetWidth })); };
     measure();
-    window.addEventListener('resize', () => { measure(); x = null; });
-    window.addEventListener('load', () => { measure(); x = null; });
+    // si cambia el ancho (o terminan de cargar las imágenes) se vuelve a medir, pero sigue desde el logo en el que iba
+    window.addEventListener('resize', () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; measure(); refit = true; });
+    window.addEventListener('load', () => { measure(); refit = true; });
     strip.addEventListener('mouseenter', () => { hover = true; });
     strip.addEventListener('mouseleave', () => { hover = false; });
     track.style.animation = 'none';
@@ -270,10 +272,15 @@
       const dt = last ? Math.min(now - last, 64) : 0; last = now;
       const half = track.scrollWidth / 2;
       const mid = window.innerWidth / 2 - strip.getBoundingClientRect().left;
-      if (x === null) {   // arranca con el primer logo que pasa el centro (sin dejar huecos a la izquierda)
-        idx = Math.max(0, geo.findIndex(g => g.c >= mid)) % n;
+      if (x === null) {   // arranca con la primera marca de la lista en el centro (la copia de la izquierda llena el hueco)
+        idx = n;
+        x = mid - geo[idx].c; phase = 'pause'; elapsed = 0;
+      } else if (refit) {
+        if (phase === 'move') idx++;
+        if (idx >= K + n) idx -= n;
         x = mid - geo[idx].c; phase = 'pause'; elapsed = 0;
       }
+      refit = false;
       if (!reduce && !hover) {
         elapsed += dt;
         if (phase === 'pause' && elapsed >= PAUSE) { phase = 'move'; elapsed = 0; from = x; }
@@ -282,7 +289,7 @@
           x = from + (mid - geo[idx + 1].c - from) * ease(p);
           if (p === 1) {
             idx++; phase = 'pause'; elapsed = 0;
-            if (idx >= n) { idx -= n; x += half; }   // vuelve a la primera copia sin que se note
+            if (idx >= K + n) { idx -= n; x += half; }   // vuelve a la primera copia sin que se note
           }
         }
       }
