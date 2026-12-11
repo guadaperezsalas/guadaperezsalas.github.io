@@ -257,15 +257,13 @@
     const BLUR = 2;          // px de desenfoque de los logos que no están en el centro
     const n = brands.length / 2;   // la tira está repetida dos veces
     const K = Math.floor(n / 2);   // el logo del centro siempre tiene media tira a cada lado (nunca quedan huecos)
-    let on = false, raf = 0, x = null, last = 0, hover = false, geo = [];
+    let on = false, raf = 0, x = null, last = 0, geo = [];
     let idx = 0, phase = 'pause', elapsed = 0, from = 0, refit = false, dir = 1, want = 0, lastW = window.innerWidth;
     const measure = () => { geo = brands.map(b => ({ c: b.offsetLeft + b.offsetWidth / 2, w: b.offsetWidth })); };
     measure();
     // si cambia el ancho (o terminan de cargar las imágenes) se vuelve a medir, pero sigue desde el logo en el que iba
     window.addEventListener('resize', () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; measure(); refit = true; });
     window.addEventListener('load', () => { measure(); refit = true; });
-    strip.addEventListener('mouseenter', () => { hover = true; });
-    strip.addEventListener('mouseleave', () => { hover = false; });
     track.style.animation = 'none';
     // flechas para pasar las marcas a mano (la tira sigue pasando sola)
     strip.querySelectorAll('.brands__arrow').forEach(b => b.addEventListener('click', () => { want = b.classList.contains('brands__arrow--prev') ? -1 : 1; }));
@@ -284,7 +282,7 @@
         x = mid - geo[idx].c; phase = 'pause'; elapsed = 0;
       }
       refit = false;
-      if ((!reduce && !hover) || phase === 'move' || want) {
+      if (!reduce || phase === 'move' || want) {   // pasa sola siempre, aunque el mouse esté encima
         elapsed += dt;
         if (phase === 'pause' && (want || (!reduce && elapsed >= PAUSE))) { dir = want || 1; want = 0; phase = 'move'; elapsed = 0; from = x; }
         if (phase === 'move') {
