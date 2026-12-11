@@ -1082,7 +1082,7 @@ em { font-style: normal; color: var(--gray); }
 @media print { .label::before, .gms-kicker::before, .hero__role::before { display: none; } }
 
 /* Menú: "Proyecto de posicionamiento: Caso Dry Meat" es largo; en celular se achica para que "posicionamiento:" entre entero */
-@media (max-width: 600px) { .menu a[href="dry-meat.html"] { font-size: clamp(18px, calc((100vw - 100px) / 10.6), 30px); } }
+@media (max-width: 600px) { .menu a[href="dry-meat.html"] { font-size: min(clamp(18px, calc((100vw - 100px) / 10.6), 30px), clamp(22px, min(6vw, 6.2vh), 64px)); } }
 
 /* Nota de la ficha de Krea Estilo: gris oscuro para que se lea bien sobre blanco */
 .gms-brand__note { color: var(--muted); }
