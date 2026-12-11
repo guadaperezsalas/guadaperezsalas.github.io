@@ -218,8 +218,11 @@
   document.querySelectorAll('.vcard:not(.vcard--ig)').forEach(card => {
     const v = card.querySelector('video');
     if (!reduce && matchMedia('(hover: hover)').matches) {
-      card.addEventListener('mouseenter', () => { v.play().catch(() => {}); });
-      card.addEventListener('mouseleave', () => { v.pause(); });
+      // vista previa: con el cursor encima pasa los primeros 5 segundos (y vuelve a empezar)
+      const PREVIEW = 5;
+      v.addEventListener('timeupdate', () => { if (card.matches(':hover') && v.currentTime >= PREVIEW) v.currentTime = 0; });
+      card.addEventListener('mouseenter', () => { try { v.currentTime = 0; } catch (e) {} v.play().catch(() => {}); });
+      card.addEventListener('mouseleave', () => { v.pause(); try { v.currentTime = 0; } catch (e) {} });
     }
     card.addEventListener('click', () => {
       if (!modal || !modal.showModal) { window.open(v.currentSrc || v.src, '_blank'); return; }
