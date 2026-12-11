@@ -1094,3 +1094,17 @@ em { font-style: normal; color: var(--gray); }
 /* Carrusel de frases: las que no están en foco, en un gris que se lee (contraste 3,6) y siguen apagadas frente a la activa */
 .vcar__item span { color: #7d7e7c; opacity: 1; }
 .vcar__item.is-center span { color: var(--white); }
+
+/* Menú: entra completo en pantallas bajas (notebooks con Windows/escala 125%) y, si igual no entra, se desplaza */
+.menu { justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain; }
+.menu ol { margin-block: auto; }
+.menu a { font-size: clamp(22px, min(6vw, 6.2vh), 64px); }
+
+/* Historias: 4 marcas por fila, centradas (la última fila también queda al medio) */
+@media (min-width: 641px) {
+  .social__stories { --sg: clamp(24px, 3vw, 48px); justify-content: center; gap: clamp(40px, 5vw, 64px) var(--sg); }
+  .social__stories > .pstack--story { width: min(250px, calc((100% - 3 * var(--sg)) / 4)); }
+}
+@media (min-width: 641px) and (max-width: 860px) {
+  .social__stories > .pstack--story { width: min(250px, calc((100% - var(--sg)) / 2)); }
+}

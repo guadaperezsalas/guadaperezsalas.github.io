@@ -201,6 +201,13 @@
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); go(1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
     });
+    // con el cursor encima, las piezas se van pasando solas (sin tener que apretar)
+    if (n > 1 && !reduce && matchMedia('(hover: hover)').matches) {
+      let auto = 0;
+      const stop = () => { clearInterval(auto); auto = 0; };
+      deck.addEventListener('mouseenter', () => { stop(); go(1); auto = setInterval(() => go(1), 1600); });
+      deck.addEventListener('mouseleave', stop);
+    }
     layout();
     if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; layout(); }, { rootMargin: '200px 0px' }).observe(stack);
     else { seen = true; layout(); }
@@ -245,8 +252,7 @@
     const track = strip.querySelector('.marquee__track');
     const brands = [...strip.querySelectorAll('.brand')];
     const MOVE = 1050;       // ms que tarda en pasar de un logo al siguiente (arranca y frena suave)
-    const PAUSE = 1350;      // ms de pausa con el logo en el centro
-    const PAUSE_DM = 4500;   // Dry Meat se queda más tiempo (así se puede ver y apretar el botón del proyecto final)
+    const PAUSE = 1350;      // ms de pausa con el logo en el centro (igual para todas las marcas)
     const GROW = 1.0;        // cuánto se agranda el logo central (1.0 = el doble)
     const BLUR = 2;          // px de desenfoque de los logos que no están en el centro
     const n = brands.length / 2;   // la tira está repetida dos veces
@@ -259,29 +265,18 @@
     strip.addEventListener('mouseenter', () => { hover = true; });
     strip.addEventListener('mouseleave', () => { hover = false; });
     track.style.animation = 'none';
-    // el botón del proyecto final solo aparece cuando Dry Meat está en el centro
-    const caseLink = document.querySelector('.case-link');
-    if (caseLink && !reduce) {
-      caseLink.classList.add('is-gated');
-      // mientras el mouse o el foco están en el botón, la tira se queda quieta
-      caseLink.addEventListener('mouseenter', () => { hover = true; });
-      caseLink.addEventListener('mouseleave', () => { hover = false; });
-      caseLink.addEventListener('focusin', () => { hover = true; });
-      caseLink.addEventListener('focusout', () => { hover = false; });
-    }
     const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
     const tick = now => {
       const dt = last ? Math.min(now - last, 64) : 0; last = now;
       const half = track.scrollWidth / 2;
       const mid = window.innerWidth / 2 - strip.getBoundingClientRect().left;
-      if (x === null) {   // arranca con Dry Meat en el centro (sin dejar huecos a la izquierda)
-        const dm = brands.findIndex((b, i) => b.classList.contains('brand--dry-meat') && geo[i].c >= mid);
-        idx = dm >= 0 ? dm : Math.max(0, geo.findIndex(g => g.c >= mid)) % n;
+      if (x === null) {   // arranca con el primer logo que pasa el centro (sin dejar huecos a la izquierda)
+        idx = Math.max(0, geo.findIndex(g => g.c >= mid)) % n;
         x = mid - geo[idx].c; phase = 'pause'; elapsed = 0;
       }
       if (!reduce && !hover) {
         elapsed += dt;
-        if (phase === 'pause' && elapsed >= (brands[idx].classList.contains('brand--dry-meat') ? PAUSE_DM : PAUSE)) { phase = 'move'; elapsed = 0; from = x; }
+        if (phase === 'pause' && elapsed >= PAUSE) { phase = 'move'; elapsed = 0; from = x; }
         if (phase === 'move') {
           const p = Math.min(1, elapsed / MOVE);
           x = from + (mid - geo[idx + 1].c - from) * ease(p);
@@ -300,7 +295,6 @@
         b.style.setProperty('--o', (0.6 + 0.4 * e).toFixed(3));
         b.classList.toggle('is-center', d < 0.35);
       });
-      if (caseLink) caseLink.classList.toggle('is-shown', brands.some(b => b.classList.contains('brand--dry-meat') && b.classList.contains('is-center')));
       if (on) raf = requestAnimationFrame(tick);
     };
     new IntersectionObserver(([e]) => {
